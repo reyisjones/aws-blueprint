@@ -1,0 +1,7 @@
+{
+  "name": "aws-blueprint-cdk-sample",
+  "private": true,
+  "scripts": {"build": "tsc", "synth": "npm run build && cdk synth", "diff": "npm run build && cdk diff", "deploy": "npm run build && cdk deploy", "destroy": "cdk destroy"},
+  "dependencies": {"aws-cdk-lib": "2.278.0", "constructs": "^10.4.2"},
+  "devDependencies": {"aws-cdk": "2.1149.0", "typescript": "^5.9.3", "@types/node": "^24.0.0"}
+}

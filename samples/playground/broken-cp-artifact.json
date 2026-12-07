@@ -1,0 +1,62 @@
+{
+  "pipeline": {
+    "name": "learning",
+    "stages": [
+      {
+        "name": "Source",
+        "actions": [
+          {
+            "name": "Fetch",
+            "actionTypeId": {
+              "category": "Source",
+              "owner": "AWS",
+              "provider": "S3",
+              "version": "1"
+            },
+            "runOrder": 1
+          }
+        ]
+      },
+      {
+        "name": "Release",
+        "actions": [
+          {
+            "name": "Validate",
+            "actionTypeId": {
+              "category": "Build",
+              "owner": "AWS",
+              "provider": "CodeBuild",
+              "version": "1"
+            },
+            "runOrder": 1,
+            "inputArtifacts": [
+              {
+                "name": "MissingArtifact"
+              }
+            ]
+          },
+          {
+            "name": "Approve",
+            "actionTypeId": {
+              "category": "Approval",
+              "owner": "AWS",
+              "provider": "Manual",
+              "version": "1"
+            },
+            "runOrder": 2
+          },
+          {
+            "name": "Execute",
+            "actionTypeId": {
+              "category": "Deploy",
+              "owner": "AWS",
+              "provider": "CloudFormation",
+              "version": "1"
+            },
+            "runOrder": 2
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,7 @@
+stages: [test, release]
+test:
+  stage: test
+  script: echo test
+deploy:
+  stage: release
+  script: echo release

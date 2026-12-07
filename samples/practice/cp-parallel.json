@@ -1,0 +1,57 @@
+{
+  "pipeline": {
+    "name": "learning",
+    "stages": [
+      {
+        "name": "Source",
+        "actions": [
+          {
+            "name": "Fetch",
+            "actionTypeId": {
+              "category": "Source",
+              "owner": "AWS",
+              "provider": "S3",
+              "version": "1"
+            },
+            "runOrder": 1
+          }
+        ]
+      },
+      {
+        "name": "Release",
+        "actions": [
+          {
+            "name": "Lint",
+            "actionTypeId": {
+              "category": "Build",
+              "owner": "AWS",
+              "provider": "CodeBuild",
+              "version": "1"
+            },
+            "runOrder": 1
+          },
+          {
+            "name": "Test",
+            "actionTypeId": {
+              "category": "Build",
+              "owner": "AWS",
+              "provider": "CodeBuild",
+              "version": "1"
+            },
+            "runOrder": 2
+          },
+          {
+            "name": "Execute",
+            "actionTypeId": {
+              "category": "Deploy",
+              "owner": "AWS",
+              "provider": "CloudFormation",
+              "version": "1"
+            },
+            "runOrder": 3
+          }
+        ]
+      }
+    ]
+  }
+}

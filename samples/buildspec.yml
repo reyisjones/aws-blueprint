@@ -1,0 +1,30 @@
+version: 0.2
+phases:
+  install:
+    runtime-versions:
+      nodejs: 24
+    commands:
+      - node --version
+      - python3 -m venv /tmp/blueprint-tools
+      - /tmp/blueprint-tools/bin/pip install cfn-lint==1.61.0
+  pre_build:
+    commands:
+      - node tools/check_es.js
+      - node tools/check_content.js
+      - node tools/check_pipelines.js
+      - node tools/check_contrast.js
+      - /tmp/blueprint-tools/bin/cfn-lint samples/infra/site.yaml
+  build:
+    commands:
+      - node tools/build_site.js
+    finally:
+      - echo "Build phase finished; inspect its status before deployment."
+  post_build:
+    commands:
+      - test "$CODEBUILD_BUILD_SUCCEEDING" = "1"
+      - test -f _site/index.html
+artifacts:
+  files:
+    - '_site/**/*'
+    - samples/infra/site.yaml
+    - samples/scripts/smoke.sh

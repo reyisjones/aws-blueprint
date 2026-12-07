@@ -1,0 +1,18 @@
+stages:
+  - build
+  - deploy
+
+build:
+  stage: build
+  script:
+    - echo "build"
+
+deploy:
+  stage: deploy
+  script:
+    - echo "deploy"
+
+smoke:
+  stage: verify
+  script:
+    - curl -f https://example.com/health

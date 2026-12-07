@@ -1,0 +1,50 @@
+# Requires an image containing Bash, Node 24, Python 3, AWS CLI v2 and curl.
+# Supply a reviewed image reference/digest in CI_IMAGE; see samples/README.md.
+image: $CI_IMAGE
+stages: [validate, preview, deploy]
+variables:
+  STACK_NAME: blueprint-dev
+  REVIEW_DIR: $CI_PROJECT_DIR/deployment-review
+  SOURCE_REVISION: $CI_COMMIT_SHA
+validate:
+  stage: validate
+  script:
+    - node tools/check_es.js
+    - node tools/check_content.js
+    - node tools/check_pipelines.js
+    - node tools/check_contrast.js
+    - node tools/build_site.js
+.aws:
+  id_tokens:
+    AWS_ID_TOKEN:
+      aud: sts.amazonaws.com
+  before_script:
+    - umask 077
+    - export AWS_WEB_IDENTITY_TOKEN_FILE="$CI_PROJECT_DIR/.aws-oidc-token"
+    - printf '%s' "$AWS_ID_TOKEN" > "$AWS_WEB_IDENTITY_TOKEN_FILE"
+    - export AWS_ROLE_ARN="$DEPLOY_ROLE_ARN"
+  after_script:
+    - rm -f "$CI_PROJECT_DIR/.aws-oidc-token"
+preview:
+  extends: .aws
+  stage: preview
+  rules:
+    - if: '$CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH && $AWS_DEPLOY_ENABLED == "true"'
+  script:
+    - bash samples/scripts/deploy.sh preview
+  artifacts:
+    expire_in: 3 days
+    paths: [_site/, deployment-review/]
+deploy:
+  extends: .aws
+  stage: deploy
+  needs: [preview]
+  rules:
+    - if: '$CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH && $AWS_DEPLOY_ENABLED == "true"'
+      when: manual
+  allow_failure: false
+  resource_group: production
+  environment: production
+  script:
+    - bash samples/scripts/deploy.sh execute
+    - bash samples/scripts/deploy.sh publish

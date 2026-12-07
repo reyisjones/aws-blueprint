@@ -1,0 +1,60 @@
+# Operating system and editor files
+.DS_Store
+._*
+Thumbs.db
+desktop.ini
+*.swp
+*~
+.vscode/
+.idea/
+
+# Secrets and local settings: never commit these
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.pfx
+*.p12
+*.publishsettings
+local.settings.json
+
+# Local assistant and agent workspace files (never part of the project)
+.claude/
+CLAUDE.md
+AGENTS.md
+.cursor/
+.codex/
+*.prompt.md
+
+# Build and tool output
+node_modules/
+__pycache__/
+*.py[cod]
+*.log
+.cache/
+dist/
+coverage/
+# Bicep compiler output
+*.compiled.json
+samples/infra/main.json
+
+# Generated design-review snapshots (recreate them before running the detector gate)
+design/reviews/
+
+# Site build output (tools/build_site.js)
+_site/
+
+# Optional IaC sample output and state
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfplan
+cdk.out/
+samples/infra/cdk/lib/
+.deployment-review/
+
+.aws-oidc-token
+deployment-review/
+.ci-venv/
+.checks/

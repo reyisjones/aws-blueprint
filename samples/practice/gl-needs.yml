@@ -1,0 +1,29 @@
+stages:
+  - build
+  - test
+  - deploy
+
+build-api:
+  stage: build
+  script:
+    - echo "build api"
+
+build-web:
+  stage: build
+  script:
+    - echo "build web (slow)"
+
+test-api:
+  stage: test
+  script:
+    - echo "test api"
+
+test-web:
+  stage: test
+  script:
+    - echo "test web"
+
+deploy:
+  stage: deploy
+  script:
+    - echo "deploy"

@@ -1,0 +1,264 @@
+[
+  {
+    "lesson": "aws-hierarchy",
+    "verified": "2026-12-07",
+    "sources": [
+      "https://docs.aws.amazon.com/organizations/latest/userguide/orgs_getting-started_concepts.html",
+      "https://docs.aws.amazon.com/global-infrastructure/latest/regions/aws-regions-availability-zones.html",
+      "https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html"
+    ]
+  },
+  {
+    "lesson": "regions",
+    "verified": "2026-12-07",
+    "sources": [
+      "https://docs.aws.amazon.com/global-infrastructure/latest/regions/aws-regions-availability-zones.html"
+    ]
+  },
+  {
+    "lesson": "aws-api",
+    "verified": "2026-12-07",
+    "sources": [
+      "https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/Welcome.html",
+      "https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html"
+    ]
+  },
+  {
+    "lesson": "static-website",
+    "verified": "2026-12-07",
+    "sources": [
+      "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/private-content-restricting-access-to-s3.html",
+      "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/cnames-and-https-requirements.html"
+    ]
+  },
+  {
+    "lesson": "read-diagram",
+    "verified": "2026-12-07",
+    "sources": [
+      "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/private-content-restricting-access-to-s3.html",
+      "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/cnames-and-https-requirements.html"
+    ]
+  },
+  {
+    "lesson": "iam",
+    "verified": "2026-12-07",
+    "sources": [
+      "https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html",
+      "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_evaluation-logic.html"
+    ]
+  },
+  {
+    "lesson": "monitoring",
+    "verified": "2026-12-07",
+    "sources": [
+      "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/WhatIsCloudWatch.html",
+      "https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-user-guide.html"
+    ]
+  },
+  {
+    "lesson": "why-iac",
+    "verified": "2026-12-07",
+    "sources": [
+      "https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/Welcome.html",
+      "https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-changesets.html"
+    ]
+  },
+  {
+    "lesson": "cloudformation-basics",
+    "verified": "2026-12-07",
+    "sources": [
+      "https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/Welcome.html",
+      "https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/outputs-section-structure.html"
+    ]
+  },
+  {
+    "lesson": "cloudformation-dependencies",
+    "verified": "2026-12-07",
+    "sources": [
+      "https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/intrinsic-function-reference-ref.html",
+      "https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-attribute-dependson.html",
+      "https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/walkthrough-crossstackref.html"
+    ]
+  },
+  {
+    "lesson": "change-sets",
+    "verified": "2026-12-07",
+    "sources": [
+      "https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-changesets.html",
+      "https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-changesets-samples.html"
+    ]
+  },
+  {
+    "lesson": "cdk",
+    "verified": "2026-12-07",
+    "sources": [
+      "https://docs.aws.amazon.com/cdk/v2/guide/deploy.html",
+      "https://docs.aws.amazon.com/cdk/v2/guide/configure-synth.html"
+    ]
+  },
+  {
+    "lesson": "terraform",
+    "verified": "2026-12-07",
+    "sources": [
+      "https://developer.hashicorp.com/terraform/cli/commands/plan",
+      "https://opentofu.org/docs/language/settings/backends/s3/"
+    ]
+  },
+  {
+    "lesson": "choosing-a-tool",
+    "verified": "2026-12-07",
+    "sources": [
+      "https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/Welcome.html",
+      "https://docs.aws.amazon.com/cdk/v2/guide/deploy.html",
+      "https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/what-is-sam.html",
+      "https://www.pulumi.com/docs/iac/concepts/",
+      "https://docs.crossplane.io/latest/",
+      "https://developer.hashicorp.com/terraform/cdktf"
+    ]
+  },
+  {
+    "lesson": "yaml-basics",
+    "verified": "2026-12-07",
+    "sources": [
+      "https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax",
+      "https://docs.gitlab.com/ci/yaml/"
+    ]
+  },
+  {
+    "lesson": "pipeline-run",
+    "verified": "2026-12-07",
+    "sources": [
+      "https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax",
+      "https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-changesets.html"
+    ]
+  },
+  {
+    "lesson": "jobs-needs",
+    "verified": "2026-12-07",
+    "sources": [
+      "https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax",
+      "https://docs.gitlab.com/ci/yaml/",
+      "https://docs.aws.amazon.com/codepipeline/latest/userguide/action-requirements.html"
+    ]
+  },
+  {
+    "lesson": "three-layers",
+    "verified": "2026-12-07",
+    "sources": [
+      "https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax",
+      "https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/Welcome.html"
+    ]
+  },
+  {
+    "lesson": "oidc",
+    "verified": "2026-12-07",
+    "sources": [
+      "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_create_for-idp_oidc.html",
+      "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_iam-condition-keys.html"
+    ]
+  },
+  {
+    "lesson": "github-actions",
+    "verified": "2026-12-07",
+    "sources": [
+      "https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax",
+      "https://docs.github.com/en/actions/how-tos/deploy/configure-and-manage-deployments/manage-environments"
+    ]
+  },
+  {
+    "lesson": "aws-codepipeline",
+    "verified": "2026-12-07",
+    "sources": [
+      "https://docs.aws.amazon.com/codepipeline/latest/userguide/action-requirements.html",
+      "https://docs.aws.amazon.com/codebuild/latest/userguide/build-spec-ref.html",
+      "https://docs.aws.amazon.com/codedeploy/latest/userguide/welcome.html",
+      "https://aws.amazon.com/blogs/devops/aws-codecommit-returns-to-general-availability/"
+    ]
+  },
+  {
+    "lesson": "gitlab-ci",
+    "verified": "2026-12-07",
+    "sources": [
+      "https://docs.gitlab.com/ci/yaml/",
+      "https://docs.gitlab.com/ci/cloud_services/aws/"
+    ]
+  },
+  {
+    "lesson": "three-dialects",
+    "verified": "2026-12-07",
+    "sources": [
+      "https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax",
+      "https://docs.aws.amazon.com/codepipeline/latest/userguide/action-requirements.html",
+      "https://docs.gitlab.com/ci/yaml/"
+    ]
+  },
+  {
+    "lesson": "three-pictures",
+    "verified": "2026-12-07",
+    "sources": [
+      "https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax",
+      "https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/Welcome.html"
+    ]
+  },
+  {
+    "lesson": "read-graph",
+    "verified": "2026-12-07",
+    "sources": [
+      "https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax",
+      "https://docs.aws.amazon.com/codepipeline/latest/userguide/action-requirements.html"
+    ]
+  },
+  {
+    "lesson": "yaml-bugs",
+    "verified": "2026-12-07",
+    "sources": [
+      "https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax",
+      "https://docs.gitlab.com/ci/yaml/",
+      "https://docs.aws.amazon.com/codepipeline/latest/userguide/action-requirements.html"
+    ]
+  },
+  {
+    "lesson": "debug-logs",
+    "verified": "2026-12-07",
+    "sources": [
+      "https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/view-stack-events.html",
+      "https://docs.aws.amazon.com/codebuild/latest/userguide/view-build-details.html",
+      "https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-user-guide.html"
+    ]
+  },
+  {
+    "lesson": "eks-gitops",
+    "verified": "2026-12-07",
+    "sources": [
+      "https://docs.aws.amazon.com/eks/latest/userguide/what-is-eks.html",
+      "https://helm.sh/docs/topics/charts/",
+      "https://kubernetes.io/docs/tasks/manage-kubernetes-objects/kustomization/",
+      "https://argo-cd.readthedocs.io/en/stable/"
+    ]
+  },
+  {
+    "lesson": "sam",
+    "verified": "2026-12-07",
+    "sources": [
+      "https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/what-is-sam.html"
+    ]
+  },
+  {
+    "lesson": "environments",
+    "verified": "2026-12-07",
+    "sources": [
+      "https://docs.aws.amazon.com/organizations/latest/userguide/orgs_getting-started_concepts.html",
+      "https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html",
+      "https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax"
+    ]
+  },
+  {
+    "lesson": "site-deployment",
+    "verified": "2026-12-07",
+    "sources": [
+      "https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax",
+      "https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-changesets.html",
+      "https://docs.aws.amazon.com/cli/latest/reference/s3/sync.html"
+    ]
+  }
+]

@@ -1,0 +1,98 @@
+/* AWS Blueprint: DesignFactory package. Structure from seed 'minimal' (Open Design, Apache-2.0, modified);
+   fonts from UI/UX Pro Max "Developer Mono" for "developer documentation and knowledge base for cloud engineers
+   with technical diagrams and code samples; precise, technical, calm" (MIT). Colours: AWS Blueprint brand
+   ("drafting sheet" light, "blueprint" dark), see DESIGN.md section 2. Validated with ds-validate.py (WCAG 2.2 AA).
+ */
+
+:root {
+  --bg: #F6F4EE;
+  --surface: #FFFFFF;
+  --surface-warm: #EEEAE0;
+  --fg: #25291F;
+  --fg-2: #2B3A4E;
+  --muted: #4F5D6D;
+  --meta: var(--muted);
+  --border: #C3CBD3;
+  --border-soft: #DCE1E5;
+  --accent: #894019;
+  --accent-on: #FFFFFF;
+  --accent-hover: color-mix(in oklab, var(--accent), black 10%);
+  --accent-active: color-mix(in oklab, var(--accent), black 18%);
+  --success: #1F6B3B;
+  --warn: #8F5500;
+  --danger: #B3261E;
+  --font-display: "IBM Plex Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-body: "IBM Plex Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --text-xs: 12px;
+  --text-sm: 14px;
+  --text-base: 16px;
+  --text-lg: 18px;
+  --text-xl: 22px;
+  --text-2xl: 32px;
+  --text-3xl: 48px;
+  --text-4xl: 64px;
+  --leading-body: 1.6;
+  --leading-tight: 1.12;
+  --tracking-display: -0.02em;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-12: 48px;
+  --section-y-desktop: 112px;
+  --section-y-tablet: 80px;
+  --section-y-phone: 56px;
+  --radius-sm: 2px;
+  --radius-md: 4px;
+  --radius-lg: 6px;
+  --radius-pill: 9999px;
+  --elev-flat: none;
+  --elev-ring: 0 0 0 1px var(--border);
+  --elev-raised: 0 12px 32px -8px rgba(15, 29, 46, 0.22);
+  --focus-ring: 0 0 0 3px color-mix(in oklab, var(--accent), transparent 62%);
+  --motion-fast: 140ms;
+  --motion-base: 220ms;
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --container-max: 1360px;
+  --container-gutter-desktop: 32px;
+  --container-gutter-tablet: 24px;
+  --container-gutter-phone: 14px;
+
+  /* Brand extensions (documented in DESIGN.md) */
+  --font-label: "IBM Plex Sans Condensed", "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
+  --rule-strong: #76828F;
+  --grid-line: #E3E7E2;
+  --tone-teal: #0B6B6B;
+  --tone-purple: #5A3E9E;
+  --flow-request: #B8540B;
+  --flow-response: #1F7A42;
+}
+
+[data-theme="dark"] {
+  --bg: #171E29;
+  --surface: #202A38;
+  --surface-warm: #293547;
+  --fg: #F5F0E8;
+  --fg-2: #D9DFE7;
+  --muted: #B5C2D3;
+  --border: #495A70;
+  --border-soft: #354458;
+  --accent: #FFBE87;
+  --accent-on: #171E29;
+  --accent-hover: color-mix(in oklab, var(--accent), white 12%);
+  --accent-active: color-mix(in oklab, var(--accent), white 20%);
+  --success: #8BD9A0;
+  --warn: #F3C25B;
+  --danger: #FF8F85;
+  --elev-raised: 0 16px 40px -10px rgba(0, 0, 0, 0.55);
+  --rule-strong: #8CA1BC;
+  --grid-line: #293547;
+  --tone-teal: #6FD6CF;
+  --tone-purple: #C4ABFF;
+  --flow-request: #FFB06B;
+  --flow-response: #8BD9A0;
+}

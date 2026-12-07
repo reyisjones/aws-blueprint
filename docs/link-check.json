@@ -1,0 +1,439 @@
+{
+  "checked": "2026-12-07",
+  "total": 72,
+  "failures": [],
+  "results": [
+    {
+      "url": "https://argo-cd.readthedocs.io/en/stable/",
+      "status": 200,
+      "final": "https://argo-cd.readthedocs.io/en/stable/",
+      "ok": true
+    },
+    {
+      "url": "https://aws.amazon.com/blogs/devops/aws-codecommit-returns-to-general-availability/",
+      "status": 200,
+      "final": "https://aws.amazon.com/blogs/devops/aws-codecommit-returns-to-general-availability/",
+      "ok": true
+    },
+    {
+      "url": "https://aws.amazon.com/cloudfront/pricing/",
+      "status": 200,
+      "final": "https://aws.amazon.com/cloudfront/pricing/",
+      "ok": true
+    },
+    {
+      "url": "https://aws.amazon.com/codebuild/pricing/",
+      "status": 200,
+      "final": "https://aws.amazon.com/codebuild/pricing/",
+      "ok": true
+    },
+    {
+      "url": "https://aws.amazon.com/codepipeline/pricing/",
+      "status": 200,
+      "final": "https://aws.amazon.com/codepipeline/pricing/",
+      "ok": true
+    },
+    {
+      "url": "https://aws.amazon.com/free/",
+      "status": 200,
+      "final": "https://aws.amazon.com/free/",
+      "ok": true
+    },
+    {
+      "url": "https://aws.amazon.com/s3/pricing/",
+      "status": 200,
+      "final": "https://aws.amazon.com/s3/pricing/",
+      "ok": true
+    },
+    {
+      "url": "https://developer.hashicorp.com/terraform/cdktf",
+      "status": 200,
+      "final": "https://developer.hashicorp.com/terraform/cdktf",
+      "ok": true
+    },
+    {
+      "url": "https://developer.hashicorp.com/terraform/cli/commands/plan",
+      "status": 200,
+      "final": "https://developer.hashicorp.com/terraform/cli/commands/plan",
+      "ok": true
+    },
+    {
+      "url": "https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-attribute-dependson.html",
+      "status": 200,
+      "final": "https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-attribute-dependson.html",
+      "ok": true
+    },
+    {
+      "url": "https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-properties-route53-recordset-aliastarget.html",
+      "status": 200,
+      "final": "https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-properties-route53-recordset-aliastarget.html",
+      "ok": true
+    },
+    {
+      "url": "https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/intrinsic-function-reference-ref.html",
+      "status": 200,
+      "final": "https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/intrinsic-function-reference-ref.html",
+      "ok": true
+    },
+    {
+      "url": "https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/Welcome.html",
+      "status": 200,
+      "final": "https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/Welcome.html",
+      "ok": true
+    },
+    {
+      "url": "https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/outputs-section-structure.html",
+      "status": 200,
+      "final": "https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/outputs-section-structure.html",
+      "ok": true
+    },
+    {
+      "url": "https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-changesets-samples.html",
+      "status": 200,
+      "final": "https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-changesets-samples.html",
+      "ok": true
+    },
+    {
+      "url": "https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-changesets.html",
+      "status": 200,
+      "final": "https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-changesets.html",
+      "ok": true
+    },
+    {
+      "url": "https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/view-stack-events.html",
+      "status": 200,
+      "final": "https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/view-stack-events.html",
+      "ok": true
+    },
+    {
+      "url": "https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/walkthrough-crossstackref.html",
+      "status": 200,
+      "final": "https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/walkthrough-crossstackref.html",
+      "ok": true
+    },
+    {
+      "url": "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/cnames-and-https-requirements.html",
+      "status": 200,
+      "final": "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/cnames-and-https-requirements.html",
+      "ok": true
+    },
+    {
+      "url": "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/creating-response-headers-policies.html",
+      "status": 200,
+      "final": "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/creating-response-headers-policies.html",
+      "ok": true
+    },
+    {
+      "url": "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/private-content-restricting-access-to-s3.html",
+      "status": 200,
+      "final": "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/private-content-restricting-access-to-s3.html",
+      "ok": true
+    },
+    {
+      "url": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/WhatIsCloudWatch.html",
+      "status": 200,
+      "final": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/WhatIsCloudWatch.html",
+      "ok": true
+    },
+    {
+      "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html",
+      "status": 200,
+      "final": "https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html",
+      "ok": true
+    },
+    {
+      "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_create_for-idp_oidc.html",
+      "status": 200,
+      "final": "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_create_for-idp_oidc.html",
+      "ok": true
+    },
+    {
+      "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_providers_create_oidc.html",
+      "status": 200,
+      "final": "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_providers_create_oidc.html",
+      "ok": true
+    },
+    {
+      "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_evaluation-logic.html",
+      "status": 200,
+      "final": "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_evaluation-logic.html",
+      "ok": true
+    },
+    {
+      "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_iam-condition-keys.html",
+      "status": 200,
+      "final": "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_iam-condition-keys.html",
+      "ok": true
+    },
+    {
+      "url": "https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-user-guide.html",
+      "status": 200,
+      "final": "https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-user-guide.html",
+      "ok": true
+    },
+    {
+      "url": "https://docs.aws.amazon.com/cdk/v2/guide/configure-synth.html",
+      "status": 200,
+      "final": "https://docs.aws.amazon.com/cdk/v2/guide/configure-synth.html",
+      "ok": true
+    },
+    {
+      "url": "https://docs.aws.amazon.com/cdk/v2/guide/deploy.html",
+      "status": 200,
+      "final": "https://docs.aws.amazon.com/cdk/v2/guide/deploy.html",
+      "ok": true
+    },
+    {
+      "url": "https://docs.aws.amazon.com/cli/latest/reference/cloudformation/create-change-set.html",
+      "status": 200,
+      "final": "https://docs.aws.amazon.com/cli/latest/reference/cloudformation/create-change-set.html",
+      "ok": true
+    },
+    {
+      "url": "https://docs.aws.amazon.com/cli/latest/reference/cloudformation/execute-change-set.html",
+      "status": 200,
+      "final": "https://docs.aws.amazon.com/cli/latest/reference/cloudformation/execute-change-set.html",
+      "ok": true
+    },
+    {
+      "url": "https://docs.aws.amazon.com/cli/latest/reference/cloudfront/create-invalidation.html",
+      "status": 200,
+      "final": "https://docs.aws.amazon.com/cli/latest/reference/cloudfront/create-invalidation.html",
+      "ok": true
+    },
+    {
+      "url": "https://docs.aws.amazon.com/cli/latest/reference/cloudtrail/lookup-events.html",
+      "status": 200,
+      "final": "https://docs.aws.amazon.com/cli/latest/reference/cloudtrail/lookup-events.html",
+      "ok": true
+    },
+    {
+      "url": "https://docs.aws.amazon.com/cli/latest/reference/iam/create-open-id-connect-provider.html",
+      "status": 200,
+      "final": "https://docs.aws.amazon.com/cli/latest/reference/iam/create-open-id-connect-provider.html",
+      "ok": true
+    },
+    {
+      "url": "https://docs.aws.amazon.com/cli/latest/reference/logs/tail.html",
+      "status": 200,
+      "final": "https://docs.aws.amazon.com/cli/latest/reference/logs/tail.html",
+      "ok": true
+    },
+    {
+      "url": "https://docs.aws.amazon.com/cli/latest/reference/s3/sync.html",
+      "status": 200,
+      "final": "https://docs.aws.amazon.com/cli/latest/reference/s3/sync.html",
+      "ok": true
+    },
+    {
+      "url": "https://docs.aws.amazon.com/codebuild/latest/userguide/available-runtimes.html",
+      "status": 200,
+      "final": "https://docs.aws.amazon.com/codebuild/latest/userguide/available-runtimes.html",
+      "ok": true
+    },
+    {
+      "url": "https://docs.aws.amazon.com/codebuild/latest/userguide/build-spec-ref.html",
+      "status": 200,
+      "final": "https://docs.aws.amazon.com/codebuild/latest/userguide/build-spec-ref.html",
+      "ok": true
+    },
+    {
+      "url": "https://docs.aws.amazon.com/codebuild/latest/userguide/ec2-compute-images.html",
+      "status": 200,
+      "final": "https://docs.aws.amazon.com/codebuild/latest/userguide/ec2-compute-images.html",
+      "ok": true
+    },
+    {
+      "url": "https://docs.aws.amazon.com/codebuild/latest/userguide/setting-up-service-role.html",
+      "status": 200,
+      "final": "https://docs.aws.amazon.com/codebuild/latest/userguide/setting-up-service-role.html",
+      "ok": true
+    },
+    {
+      "url": "https://docs.aws.amazon.com/codebuild/latest/userguide/view-build-details.html",
+      "status": 200,
+      "final": "https://docs.aws.amazon.com/codebuild/latest/userguide/view-build-details.html",
+      "ok": true
+    },
+    {
+      "url": "https://docs.aws.amazon.com/codedeploy/latest/userguide/welcome.html",
+      "status": 200,
+      "final": "https://docs.aws.amazon.com/codedeploy/latest/userguide/welcome.html",
+      "ok": true
+    },
+    {
+      "url": "https://docs.aws.amazon.com/codepipeline/latest/userguide/action-reference-CloudFormation.html",
+      "status": 200,
+      "final": "https://docs.aws.amazon.com/codepipeline/latest/userguide/action-reference-CloudFormation.html",
+      "ok": true
+    },
+    {
+      "url": "https://docs.aws.amazon.com/codepipeline/latest/userguide/action-reference-S3.html",
+      "status": 200,
+      "final": "https://docs.aws.amazon.com/codepipeline/latest/userguide/action-reference-S3.html",
+      "ok": true
+    },
+    {
+      "url": "https://docs.aws.amazon.com/codepipeline/latest/userguide/action-requirements.html",
+      "status": 200,
+      "final": "https://docs.aws.amazon.com/codepipeline/latest/userguide/action-requirements.html",
+      "ok": true
+    },
+    {
+      "url": "https://docs.aws.amazon.com/codepipeline/latest/userguide/how-to-custom-role.html",
+      "status": 200,
+      "final": "https://docs.aws.amazon.com/codepipeline/latest/userguide/how-to-custom-role.html",
+      "ok": true
+    },
+    {
+      "url": "https://docs.aws.amazon.com/eks/latest/userguide/what-is-eks.html",
+      "status": 200,
+      "final": "https://docs.aws.amazon.com/eks/latest/userguide/what-is-eks.html",
+      "ok": true
+    },
+    {
+      "url": "https://docs.aws.amazon.com/global-infrastructure/latest/regions/aws-regions-availability-zones.html",
+      "status": 200,
+      "final": "https://docs.aws.amazon.com/global-infrastructure/latest/regions/aws-regions-availability-zones.html",
+      "ok": true
+    },
+    {
+      "url": "https://docs.aws.amazon.com/organizations/latest/userguide/orgs_getting-started_concepts.html",
+      "status": 200,
+      "final": "https://docs.aws.amazon.com/organizations/latest/userguide/orgs_getting-started_concepts.html",
+      "ok": true
+    },
+    {
+      "url": "https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/what-is-sam.html",
+      "status": 200,
+      "final": "https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/what-is-sam.html",
+      "ok": true
+    },
+    {
+      "url": "https://docs.aws.amazon.com/service-authorization/latest/reference/list_cloudformation.html",
+      "status": 200,
+      "final": "https://docs.aws.amazon.com/service-authorization/latest/reference/list_cloudformation.html",
+      "ok": true
+    },
+    {
+      "url": "https://docs.aws.amazon.com/service-authorization/latest/reference/list_cloudfront.html",
+      "status": 200,
+      "final": "https://docs.aws.amazon.com/service-authorization/latest/reference/list_cloudfront.html",
+      "ok": true
+    },
+    {
+      "url": "https://docs.aws.amazon.com/service-authorization/latest/reference/list_s3.html",
+      "status": 200,
+      "final": "https://docs.aws.amazon.com/service-authorization/latest/reference/list_s3.html",
+      "ok": true
+    },
+    {
+      "url": "https://docs.crossplane.io/latest/",
+      "status": 200,
+      "final": "https://docs.crossplane.io/latest/",
+      "ok": true
+    },
+    {
+      "url": "https://docs.github.com/en/actions/how-tos/deploy/configure-and-manage-deployments/manage-environments",
+      "status": 200,
+      "final": "https://docs.github.com/en/actions/how-tos/deploy/configure-and-manage-deployments/manage-environments",
+      "ok": true
+    },
+    {
+      "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax",
+      "status": 200,
+      "final": "https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax",
+      "ok": true
+    },
+    {
+      "url": "https://docs.gitlab.com/ci/cloud_services/aws/",
+      "status": 200,
+      "final": "https://docs.gitlab.com/ci/cloud_services/aws/",
+      "ok": true
+    },
+    {
+      "url": "https://docs.gitlab.com/ci/yaml/",
+      "status": 200,
+      "final": "https://docs.gitlab.com/ci/yaml/",
+      "ok": true
+    },
+    {
+      "url": "https://github.com/actions/checkout/releases/tag/v7.0.1",
+      "status": 200,
+      "final": "https://github.com/actions/checkout/releases/tag/v7.0.1",
+      "ok": true
+    },
+    {
+      "url": "https://github.com/actions/download-artifact/releases/tag/v8.0.2",
+      "status": 200,
+      "final": "https://github.com/actions/download-artifact/releases/tag/v8.0.2",
+      "ok": true
+    },
+    {
+      "url": "https://github.com/actions/setup-node/releases/tag/v7.2.0",
+      "status": 200,
+      "final": "https://github.com/actions/setup-node/releases/tag/v7.2.0",
+      "ok": true
+    },
+    {
+      "url": "https://github.com/actions/upload-artifact/releases/tag/v7.0.2",
+      "status": 200,
+      "final": "https://github.com/actions/upload-artifact/releases/tag/v7.0.2",
+      "ok": true
+    },
+    {
+      "url": "https://github.com/aws-actions/configure-aws-credentials/releases/tag/v6.3.2",
+      "status": 200,
+      "final": "https://github.com/aws-actions/configure-aws-credentials/releases/tag/v6.3.2",
+      "ok": true
+    },
+    {
+      "url": "https://github.com/reyisjones",
+      "status": 200,
+      "final": "https://github.com/reyisjones",
+      "ok": true
+    },
+    {
+      "url": "https://github.com/reyisjones/aws-blueprint/graphs/contributors",
+      "status": 200,
+      "final": "https://github.com/reyisjones/aws-blueprint/graphs/contributors",
+      "ok": true
+    },
+    {
+      "url": "https://github.com/reyisjones/azure-blueprint",
+      "status": 200,
+      "final": "https://github.com/reyisjones/azure-blueprint",
+      "ok": true
+    },
+    {
+      "url": "https://github.com/reyisjones/azure-blueprint/tree/d8af61becfc646199d7c35725f82d744c6e8d695",
+      "status": 200,
+      "final": "https://github.com/reyisjones/azure-blueprint/tree/d8af61becfc646199d7c35725f82d744c6e8d695",
+      "ok": true
+    },
+    {
+      "url": "https://helm.sh/docs/topics/charts/",
+      "status": 200,
+      "final": "https://helm.sh/docs/topics/charts/",
+      "ok": true
+    },
+    {
+      "url": "https://kubernetes.io/docs/tasks/manage-kubernetes-objects/kustomization/",
+      "status": 200,
+      "final": "https://kubernetes.io/docs/tasks/manage-kubernetes-objects/kustomization/",
+      "ok": true
+    },
+    {
+      "url": "https://opentofu.org/docs/language/settings/backends/s3/",
+      "status": 200,
+      "final": "https://opentofu.org/docs/language/settings/backends/s3/",
+      "ok": true
+    },
+    {
+      "url": "https://www.pulumi.com/docs/iac/concepts/",
+      "status": 200,
+      "final": "https://www.pulumi.com/docs/iac/concepts/",
+      "ok": true
+    }
+  ]
+}

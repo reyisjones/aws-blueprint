@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
+  <meta name="referrer" content="no-referrer">
+  <title>AWS Blueprint · Learn AWS architecture & pipelines</title>
+  <meta name="description" content="An interactive course: AWS architecture, Infrastructure as Code with CloudFormation, and YAML CI/CD pipelines, explained with step-through animated diagrams.">
+  <meta name="theme-color" content="#F6F4EE" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#171E29" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%230B2140'/%3E%3Cpath d='M8 11l8-5 8 5v10l-8 5-8-5zM8 11l8 5 8-5M16 16v10' fill='none' stroke='%23EAF1F9' stroke-width='2.2' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/fonts.css">
+  <link rel="stylesheet" href="design/system/tokens.css">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <a class="skip" href="#view" id="skipLink">Skip to content</a>
+  <header class="masthead">
+    <button id="menuBtn" class="menu-btn" aria-controls="drawer" aria-expanded="false" aria-label="Open contents"></button>
+    <a href="#/" class="brand" aria-label="AWS Blueprint, course overview">
+      <svg class="brand-mark" viewBox="0 0 28 28" aria-hidden="true"><rect x="1.5" y="1.5" width="25" height="25" rx="2"/><path d="M7 9l7-4 7 4v10l-7 4-7-4zM7 9l7 4 7-4M14 13v10"/></svg>
+      <span class="brand-name">AWS <b>Blueprint</b></span>
+    </a>
+    <nav id="where" class="where" aria-label="You are here"></nav>
+    <button id="searchBtn" class="search-btn" aria-label="Search the course (Ctrl K)">
+      <svg class="ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM16 16l5 5"/></svg>
+      <span>Search</span><kbd>Ctrl K</kbd>
+    </button>
+    <button id="langBtn" class="icon-btn lang-btn" lang="es" aria-label="Ver en español">ES</button>
+    <button id="themeBtn" class="icon-btn" aria-label="Switch theme"></button>
+  </header>
+
+  <aside id="drawer" class="drawer" aria-hidden="true" aria-label="Course"></aside>
+  <div id="scrim" class="scrim"></div>
+
+  <main id="view" class="view" tabindex="-1"></main>
+
+  <div id="search" class="search-modal" hidden>
+    <div class="search-panel" role="dialog" aria-modal="true" aria-label="Search">
+      <label class="sr-only" for="searchInput">Search lessons, steps and examples</label>
+      <input id="searchInput" type="search" placeholder="Search lessons, steps, examples…" autocomplete="off">
+      <ul id="searchResults"></ul>
+      <p class="hints"><kbd>↑</kbd> <kbd>↓</kbd> move · <kbd>Enter</kbd> open · <kbd>Esc</kbd> close</p>
+    </div>
+  </div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <!-- Plain scripts (no modules) so the site also works when opened as a local file. -->
+  <script src="js/icons.js"></script>
+  <script src="js/course.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/i18n-es.js"></script>
+  <script src="js/diagram.js"></script>
+  <script src="js/vendor/js-yaml.min.js"></script>
+  <script src="js/pipeline-graph.js"></script>
+  <script src="js/playground-templates.js"></script>
+  <script src="js/playground.js"></script>
+  <script src="js/practice-exercises.js"></script>
+  <script src="js/practice-es.js"></script>
+  <script src="js/practice.js"></script>
+  <script src="js/cheatsheets.js"></script>
+  <script src="js/cheatsheets-es.js"></script>
+  <script src="js/legal.js"></script>
+  <script src="lessons/aws-hierarchy.js"></script>
+  <script src="lessons/regions.js"></script>
+  <script src="lessons/aws-api.js"></script>
+  <script src="lessons/static-website.js"></script>
+  <script src="lessons/read-diagram.js"></script>
+  <script src="lessons/iam.js"></script>
+  <script src="lessons/monitoring.js"></script>
+  <script src="lessons/why-iac.js"></script>
+  <script src="lessons/cloudformation-basics.js"></script>
+  <script src="lessons/cloudformation-dependencies.js"></script>
+  <script src="lessons/change-sets.js"></script>
+  <script src="lessons/cdk.js"></script>
+  <script src="lessons/terraform.js"></script>
+  <script src="lessons/choosing-a-tool.js"></script>
+  <script src="lessons/yaml-basics.js"></script>
+  <script src="lessons/pipeline-run.js"></script>
+  <script src="lessons/jobs-needs.js"></script>
+  <script src="lessons/three-layers.js"></script>
+  <script src="lessons/oidc.js"></script>
+  <script src="lessons/github-actions.js"></script>
+  <script src="lessons/aws-codepipeline.js"></script>
+  <script src="lessons/gitlab-ci.js"></script>
+  <script src="lessons/three-dialects.js"></script>
+  <script src="lessons/three-pictures.js"></script>
+  <script src="lessons/read-graph.js"></script>
+  <script src="lessons/yaml-bugs.js"></script>
+  <script src="lessons/debug-logs.js"></script>
+  <script src="lessons/eks-gitops.js"></script>
+  <script src="lessons/sam.js"></script>
+  <script src="lessons/environments.js"></script>
+  <script src="lessons/site-deployment.js"></script>
+  <script src="lessons-es/aws-hierarchy.js"></script>
+  <script src="lessons-es/regions.js"></script>
+  <script src="lessons-es/aws-api.js"></script>
+  <script src="lessons-es/static-website.js"></script>
+  <script src="lessons-es/read-diagram.js"></script>
+  <script src="lessons-es/iam.js"></script>
+  <script src="lessons-es/monitoring.js"></script>
+  <script src="lessons-es/why-iac.js"></script>
+  <script src="lessons-es/cloudformation-basics.js"></script>
+  <script src="lessons-es/cloudformation-dependencies.js"></script>
+  <script src="lessons-es/change-sets.js"></script>
+  <script src="lessons-es/cdk.js"></script>
+  <script src="lessons-es/terraform.js"></script>
+  <script src="lessons-es/choosing-a-tool.js"></script>
+  <script src="lessons-es/yaml-basics.js"></script>
+  <script src="lessons-es/pipeline-run.js"></script>
+  <script src="lessons-es/jobs-needs.js"></script>
+  <script src="lessons-es/three-layers.js"></script>
+  <script src="lessons-es/oidc.js"></script>
+  <script src="lessons-es/github-actions.js"></script>
+  <script src="lessons-es/aws-codepipeline.js"></script>
+  <script src="lessons-es/gitlab-ci.js"></script>
+  <script src="lessons-es/three-dialects.js"></script>
+  <script src="lessons-es/three-pictures.js"></script>
+  <script src="lessons-es/read-graph.js"></script>
+  <script src="lessons-es/yaml-bugs.js"></script>
+  <script src="lessons-es/debug-logs.js"></script>
+  <script src="lessons-es/eks-gitops.js"></script>
+  <script src="lessons-es/sam.js"></script>
+  <script src="lessons-es/environments.js"></script>
+  <script src="lessons-es/site-deployment.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
