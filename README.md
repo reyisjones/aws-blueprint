@@ -2,6 +2,8 @@
 
 A free, interactive course that teaches AWS architecture, infrastructure as code and CI/CD through step-through diagrams. Plain HTML, CSS and JavaScript. No framework, bundler or installation needed to read the course.
 
+Read the course at [reyisjones.github.io/aws-blueprint](https://reyisjones.github.io/aws-blueprint/).
+
 ## Run
 
 Open `index.html` directly from disk. For local development, run:
@@ -68,6 +70,10 @@ For custom scenes, use `AWSL.registerLesson({ id, title, subtitle, minutes, leve
 Practice lives in `js/practice-exercises.js` with its Spanish overlay in `js/practice-es.js`. Cheatsheets are authored through `tools/make_cheatsheets.py`. Regenerate Playground templates from sample files using `python3 tools/make_templates.py`.
 
 ## Deploy
+
+GitHub Pages hosts the course at [reyisjones.github.io/aws-blueprint](https://reyisjones.github.io/aws-blueprint/). Every push to `main` runs `.github/workflows/pages.yml`, validates the course, builds the allowlisted `_site/` artifact and publishes it through the `github-pages` environment. Hosting uses GitHub Pages and does not require an AWS account. To republish the current revision, run the **Publish GitHub Pages** workflow manually.
+
+### Optional AWS deployment
 
 Follow [docs/aws-setup.md](docs/aws-setup.md) yourself for the exact one-time IAM/OIDC and GitHub environment setup. Do not send credentials. Configure reviewers and branch restrictions before enabling deployment. The workflow validates/builds, saves a change-set review, pauses for production approval, executes that exact ARN, syncs reviewed files to private S3, invalidates CloudFront and smoke-tests HTTPS.
 

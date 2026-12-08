@@ -1,6 +1,16 @@
 # Deployment behavior and recovery
 
-The implemented production workflow is `.github/workflows/deploy.yml`. It is inert until the owner sets `AWS_DEPLOY_ENABLED=true`. Setup is in [aws-setup.md](aws-setup.md). No live deployment has been observed in this project yet.
+## GitHub Pages
+
+The public course is hosted at <https://reyisjones.github.io/aws-blueprint/>. The `.github/workflows/pages.yml` workflow validates and builds the course on every push to `main`, uploads only `_site/`, then publishes that artifact using GitHub Pages. It can also be run manually. Repository Settings → Pages must use **GitHub Actions** as the build source.
+
+All assets use relative URLs and course navigation uses URL fragments, so the site works under `/aws-blueprint/`. GitHub Pages serves HTTPS; the HTML supplies the course Content Security Policy. AWS-specific response headers and infrastructure are part of the optional AWS deployment below.
+
+To recover from a failed Pages deployment, inspect the **Publish GitHub Pages** run, fix the reported validation or publishing error and rerun it. To restore earlier course content, revert the relevant source change and push to `main`.
+
+## Optional AWS deployment
+
+The AWS production workflow is `.github/workflows/deploy.yml`. It is inert until the owner sets `AWS_DEPLOY_ENABLED=true`. Setup is in [aws-setup.md](aws-setup.md). No live AWS deployment has been observed in this project yet.
 
 ## Data flow
 
