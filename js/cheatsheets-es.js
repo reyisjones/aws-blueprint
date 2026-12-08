@@ -240,5 +240,52 @@ AWSL.es.cheatsheets = {
         }
       }
     ]
+  },
+  "jenkins": {
+    "title": "Pipeline declarativo Jenkins",
+    "intro": "Jenkinsfile completo para generar el sitio. Configura un agente linux-node separado con Git, Node 24 y Python 3. Jenkins es opcional; el curso no necesita servidor.",
+    "blocks": [
+      {
+        "code": "Genera, comprueba y archiva; sin despliegue AWS"
+      },
+      {
+        "table": {
+          "cols": [
+            "Elemento",
+            "Significado"
+          ],
+          "rows": [
+            [
+              "agent",
+              "Selecciona dónde ejecutar; separa los builds del controlador."
+            ],
+            [
+              "stages / steps",
+              "Grupos de trabajo con nombre y sus comandos."
+            ],
+            [
+              "parallel",
+              "Las comprobaciones coinciden; la etapa siguiente espera al grupo."
+            ],
+            [
+              "input / when",
+              "Aprobación y filtros; configura permisos por separado."
+            ],
+            [
+              "archiveArtifacts",
+              "Conserva la salida generada para inspeccionarla."
+            ],
+            [
+              "post always",
+              "Manejo final tras éxito, fallo o cancelación."
+            ],
+            [
+              "Identidad AWS",
+              "Usa un rol confiable; OIDC de GitHub no se transfiere automáticamente."
+            ]
+          ]
+        }
+      }
+    ]
   }
 };

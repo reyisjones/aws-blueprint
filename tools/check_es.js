@@ -30,6 +30,10 @@ AWSL.modules.forEach(m => { if (!AWSL.es.modules[m.n]) fail("module missing: " +
 // 3. practice
 AWSL.practice.forEach(x => { const o = AWSL.es.practice[x.id]; if (!o) return fail("practice missing: " + x.id);
   if (!o.title || !o.task || !o.hint) fail("practice incomplete: " + x.id);
+  if (x.type === 'decision') {
+    if (!o.choices || o.choices.length !== x.choices.length) fail('practice choices count: '+x.id);
+    else o.choices.forEach(c=>{if(!c.label||!c.feedback)fail('practice choice incomplete: '+x.id);if('code' in c||'correct' in c)fail('overlay changes exercise logic: '+x.id);});
+  }
   if ((o.goals || []).length !== x.goals.length) fail("practice goals count: " + x.id); });
 // 4. cheatsheets
 AWSL.cheatsheets.forEach(c => { const o = AWSL.es.cheatsheets[c.id]; if (!o) return fail("sheet missing: " + c.id);

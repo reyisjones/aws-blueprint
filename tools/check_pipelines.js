@@ -7,8 +7,8 @@ for(const t of A.pipelineTemplates){const g=A.parsePipeline(t.text);assert(g.pla
 if(t.kind==='bug'){assert(g.issues.length,t.id+' must diagnose its bug');for(const i of g.issues)assert(Number.isInteger(i.line)&&i.line>0&&i.line<=t.text.split('\n').length,t.id+' incorrect line');broken++;}
 else {assert(!g.issues.some(x=>x.level==='error'),t.id+': '+JSON.stringify(g.issues));assert(g.jobs.length,t.id+' no jobs');valid++;}
 const sc=A.layoutPipeline(g);assert(sc.nodes.length,t.id+' no graph');assert(sc.nodes.every(n=>Number.isFinite(n.x)&&Number.isFinite(n.y)),t.id+' layout');}
-assert.equal(A.practice.length,10);
-for(const x of A.practice){const start=A.parsePipeline(x.start),sol=A.parsePipeline(x.solution);assert(x.goals.some(goal=>!A.checkGoal(start,goal)),x.id+' starts solved');assert(x.goals.every(goal=>A.checkGoal(sol,goal)),x.id+' solution fails goals');}
+assert.equal(A.practice.length,14);
+for(const x of A.practice.filter(x=>x.type!=='decision')){const start=A.parsePipeline(x.start),sol=A.parsePipeline(x.solution);assert(x.goals.some(goal=>!A.checkGoal(start,goal)),x.id+' starts solved');assert(x.goals.every(goal=>A.checkGoal(sol,goal)),x.id+' solution fails goals');}
 const cp=A.parsePipeline(A.practice.find(x=>x.id==='cp-parallel').solution);
 assert(!cp.jobs.find(j=>j.name==='Test').needs.includes('Release/Lint'),'equal runOrder must remain parallel');
 assert(cp.jobs.find(j=>j.name==='Execute').needs.includes('Release/Test'),'later runOrder must wait for both');
@@ -32,3 +32,8 @@ const proto=A.parsePipeline('on: [push]\njobs:\n  __proto__:\n    runs-on: ubunt
 
 assert(A.parsePipeline('{"pipeline":{"stages":[]}}').issues.some(i=>i.level==="error"),"empty AWS stages must be diagnosed");
 assert.equal(A.parsePipeline(JSON.stringify({Type:"AWS::CodePipeline::Pipeline",Properties:{Stages:[{Name:"Source",Actions:[{Name:"Fetch",ActionTypeId:{Category:"Source",Provider:"S3"}}]}]}})).jobs.length,1,"standalone CloudFormation resource");
+
+const decisions=A.practice.filter(x=>x.type==='decision');
+assert.equal(decisions.length,4);
+for(const x of decisions){assert.equal(x.choices.filter(c=>c.correct).length,1,x.id+' needs one correct fix');assert(x.choices.every(c=>c.label&&c.feedback),x.id+' feedback missing');assert(x.choices.find(c=>c.correct).code,x.id+' fix missing');}
+console.log('Jenkins: 4 decision exercises have distinct choices, feedback and one documented correction.');

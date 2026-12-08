@@ -288,6 +288,20 @@ Object.assign(AWSL.es.ui, {
 
 Object.assign(AWSL.es.ui, {"This learning editor accepts up to 200,000 characters.": "Este editor admite hasta 200.000 caracteres.", "This learning editor supports up to 200 jobs or actions.": "Este editor admite hasta 200 jobs o acciones."});
 
+Object.assign(AWSL.es.ui, {
+  "Fix pipeline graphs and troubleshoot Jenkins scenarios. Edit the graph exercises or choose a Jenkins fix and read the feedback. All checks run locally in your browser.": "Corrige grafos y resuelve casos Jenkins. Edita los ejercicios de grafos o elige una solución Jenkins y lee la explicación. Todo se comprueba localmente en el navegador.",
+  "Dependencies, approvals, agents and failure handling": "Dependencias, aprobaciones, agentes y manejo de fallos",
+  "Choose the fix": "Elige la corrección",
+  "These scenarios check your decision; they do not execute or validate arbitrary Jenkinsfiles.": "Estos casos evalúan tu decisión; no ejecutan ni validan Jenkinsfiles arbitrarios.",
+  "Which change addresses the cause?": "¿Qué cambio resuelve la causa?",
+  "Check answer": "Comprobar respuesta",
+  "Trace the affected components": "Sigue los componentes afectados",
+  "Review the lesson": "Repasar la lección",
+  "Correct.": "Correcto.",
+  "Try again.": "Inténtalo de nuevo.",
+  "{n} exercises covering pipeline graphs and Jenkins troubleshooting.": "{n} ejercicios de grafos de pipelines y resolución de problemas Jenkins."
+});
+
 /* Generated course titles */
 AWSL.es.modules = {
   "01": "Fundamentos de AWS",
@@ -295,8 +309,9 @@ AWSL.es.modules = {
   "03": "Infraestructura como código",
   "04": "Pipelines",
   "05": "Cualquier plataforma CI/CD",
-  "06": "Visualizar y depurar",
-  "07": "Sistemas completos"
+  "06": "Jenkins",
+  "07": "Visualizar y depurar",
+  "08": "Sistemas completos"
 };
 AWSL.es.titles = {
   "aws-hierarchy": "Dónde viven las cosas en AWS",
@@ -329,5 +344,10 @@ AWSL.es.titles = {
   "eks-gitops": "Contenedores en EKS: Helm, Kustomize y GitOps con Argo CD",
   "sam": "Serverless con AWS SAM",
   "environments": "Desarrollo, pruebas y producción con varias cuentas",
-  "site-deployment": "Cómo se despliega este sitio"
+  "site-deployment": "Cómo se despliega este sitio",
+  "jenkins-fundamentals": "Jenkins: controlador, agentes y disparadores",
+  "jenkinsfile": "Tu primer Jenkinsfile",
+  "jenkins-controls": "Jenkins: trabajo paralelo, aprobaciones y limpieza",
+  "jenkins-aws": "Jenkins con AWS: roles y publicación",
+  "jenkins-operations": "Operar Jenkins y un laboratorio local opcional"
 };

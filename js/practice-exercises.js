@@ -316,3 +316,171 @@ AWSL.checkGoal = function (g, goal) {
   }
   return ok;
 };
+
+/* Generated Jenkins decision exercises */
+AWSL.practice.push(...[
+  {
+    "id": "jenkins-agent",
+    "type": "decision",
+    "platform": "jenkins",
+    "level": "Intermediate",
+    "title": "Find the missing agent",
+    "task": "The build stays queued: no online agent has the requested label. Choose the fix that keeps builds off the controller.",
+    "hint": "Compare the requested label with the labels and connection state of your configured agents.",
+    "lesson": "jenkins-fundamentals",
+    "focus": [
+      "n2",
+      "n3"
+    ],
+    "start": "agent { label 'linux-node' }\n// Queue: no nodes with label linux-node are online",
+    "goals": [
+      {
+        "label": "Choose a fix that addresses the cause."
+      }
+    ],
+    "choices": [
+      {
+        "label": "Add executors to the controller.",
+        "feedback": "The label is still unmatched and builds would share the controller filesystem.",
+        "correct": false,
+        "code": ""
+      },
+      {
+        "label": "Connect a separate, correctly labelled agent with the required tools.",
+        "feedback": "An online linux-node agent with free executor capacity can accept the queued work.",
+        "correct": true,
+        "code": "agent { label 'linux-node' }\n// Configure a separate online agent labelled linux-node; install required tools."
+      },
+      {
+        "label": "Increase the pipeline timeout.",
+        "feedback": "Waiting longer does not create a matching agent.",
+        "correct": false,
+        "code": ""
+      }
+    ]
+  },
+  {
+    "id": "jenkins-parallel",
+    "type": "decision",
+    "platform": "jenkins",
+    "level": "Intermediate",
+    "title": "Join checks before release",
+    "task": "Deploy is inside the same parallel block as Test. A release can start before tests finish. Where should it go?",
+    "hint": "Sibling stages inside parallel can overlap; a stage after the parallel parent waits for it.",
+    "lesson": "jenkins-controls",
+    "focus": [
+      "n1",
+      "n2",
+      "n3",
+      "n4"
+    ],
+    "start": "stage('Checks') {\n  parallel {\n    stage('Test') { steps { sh 'node tools/check_content.js' } }\n    stage('Deploy') { steps { echo 'publish' } }\n  }\n}",
+    "goals": [
+      {
+        "label": "Choose a fix that addresses the cause."
+      }
+    ],
+    "choices": [
+      {
+        "label": "Rename Deploy to Release.",
+        "feedback": "Stage names do not change parallel scheduling.",
+        "correct": false,
+        "code": ""
+      },
+      {
+        "label": "Add a sleep before deployment.",
+        "feedback": "A delay is not a dependency; tests can take longer or fail.",
+        "correct": false,
+        "code": ""
+      },
+      {
+        "label": "Move Deploy after Checks and require approval.",
+        "feedback": "The parallel stage joins before the gated release stage starts.",
+        "correct": true,
+        "code": "stage('Checks') {\n  parallel {\n    stage('Lint') { steps { sh 'node tools/check_security.js' } }\n    stage('Test') { steps { sh 'node tools/check_content.js' } }\n  }\n}\nstage('Deploy') {\n  input { message 'Publish the reviewed artifact?' }\n  steps { echo 'Approved release' }\n}"
+      }
+    ]
+  },
+  {
+    "id": "jenkins-cleanup",
+    "type": "decision",
+    "platform": "jenkins",
+    "level": "Intermediate",
+    "title": "Clean after a failed test",
+    "task": "The test fails, so the later Cleanup stage is skipped and workspace files remain. Choose the correct completion handler.",
+    "hint": "A normal stage follows success scheduling. A post condition can cover failure too.",
+    "lesson": "jenkinsfile",
+    "focus": [
+      "n2",
+      "n4",
+      "n5"
+    ],
+    "start": "stage('Test') { steps { sh 'exit 1' } }\nstage('Cleanup') { steps { deleteDir() } }",
+    "goals": [
+      {
+        "label": "Choose a fix that addresses the cause."
+      }
+    ],
+    "choices": [
+      {
+        "label": "Put deleteDir in post always.",
+        "feedback": "With an allocated workspace, always cleans up after success, failure or abort. Archive diagnostics first.",
+        "correct": true,
+        "code": "post {\n  always { deleteDir() }\n}"
+      },
+      {
+        "label": "Add || true to the failing test.",
+        "feedback": "That masks a required test failure and can allow an invalid release.",
+        "correct": false,
+        "code": ""
+      },
+      {
+        "label": "Use post success for cleanup.",
+        "feedback": "success does not cover the failed test in this scenario.",
+        "correct": false,
+        "code": ""
+      }
+    ]
+  },
+  {
+    "id": "jenkins-identity",
+    "type": "decision",
+    "platform": "jenkins",
+    "level": "Intermediate",
+    "title": "Give the AWS agent an identity",
+    "task": "An EC2 agent cannot find AWS credentials. The team proposes copying GitHub Actions OIDC settings into Jenkins. Choose the supported setup for this lab.",
+    "hint": "The caller is an EC2 workload. It does not automatically receive a GitHub identity token.",
+    "lesson": "jenkins-aws",
+    "focus": [
+      "n0",
+      "n1",
+      "n2"
+    ],
+    "start": "aws sts get-caller-identity --profile blueprint-deploy\n# Unable to locate credentials",
+    "goals": [
+      {
+        "label": "Choose a fix that addresses the cause."
+      }
+    ],
+    "choices": [
+      {
+        "label": "Commit AWS access keys in Jenkinsfile.",
+        "feedback": "Repository history would expose long-lived credentials.",
+        "correct": false,
+        "code": ""
+      },
+      {
+        "label": "Use an EC2 instance profile and an authorized role profile.",
+        "feedback": "The CLI can obtain temporary source credentials from instance metadata and assume the authorized role. Limit access to trusted builds.",
+        "correct": true,
+        "code": "# AWS CLI config on the trusted EC2 agent; replace the example ARN.\n[profile blueprint-deploy]\nrole_arn = arn:aws:iam::111122223333:role/BlueprintDeploy\ncredential_source = Ec2InstanceMetadata\nregion = us-east-1"
+      },
+      {
+        "label": "Add GitHub id-token: write to Jenkinsfile.",
+        "feedback": "That is GitHub workflow syntax; it cannot issue a Jenkins token.",
+        "correct": false,
+        "code": ""
+      }
+    ]
+  }
+]);

@@ -1,0 +1,44 @@
+// Pipeline from SCM. Agent prerequisites: Git, Node 24, Python 3, POSIX shell.
+// Configure a separate agent labelled linux-node; keep controller executors at zero.
+// This example builds and archives the course. It does not deploy to AWS.
+pipeline {
+  agent { label 'linux-node' }
+  options {
+    skipDefaultCheckout()
+    disableConcurrentBuilds()
+    timeout(time: 15, unit: 'MINUTES')
+    buildDiscarder(logRotator(numToKeepStr: '10', artifactNumToKeepStr: '3'))
+  }
+  stages {
+    stage('Checkout') {
+      steps { checkout scm }
+    }
+    stage('Build') {
+      steps { sh 'node tools/build_site.js' }
+    }
+    stage('Checks') {
+      parallel {
+        stage('Content') {
+          steps {
+            sh 'node tools/check_content.js'
+            sh 'node tools/check_es.js'
+          }
+        }
+        stage('Pipelines and security') {
+          steps {
+            sh 'node tools/check_pipelines.js'
+            sh 'node tools/check_contrast.js'
+            sh 'node tools/check_security.js'
+            sh 'python3 tools/check_deploy.py'
+          }
+        }
+      }
+    }
+    stage('Archive') {
+      steps { archiveArtifacts artifacts: '_site/**', fingerprint: true }
+    }
+  }
+  post {
+    always { deleteDir() }
+  }
+}

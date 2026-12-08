@@ -37,7 +37,7 @@ AWSL.registerLesson({
         "w": 230,
         "h": 76,
         "label": "Build",
-        "icon": "building",
+        "icon": "terminal",
         "tone": "gray"
       },
       {
@@ -47,7 +47,7 @@ AWSL.registerLesson({
         "w": 230,
         "h": 76,
         "label": "Lint",
-        "icon": "layers",
+        "icon": "check",
         "tone": "teal"
       },
       {
@@ -57,7 +57,7 @@ AWSL.registerLesson({
         "w": 230,
         "h": 76,
         "label": "Test",
-        "icon": "card",
+        "icon": "check",
         "tone": "blue"
       },
       {
@@ -77,7 +77,7 @@ AWSL.registerLesson({
         "w": 230,
         "h": 76,
         "label": "Deploy",
-        "icon": "storage",
+        "icon": "terminal",
         "tone": "blue"
       },
       {

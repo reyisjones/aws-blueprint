@@ -77,7 +77,7 @@ AWSL.registerLesson({
         "w": 230,
         "h": 76,
         "label": "STS session",
-        "icon": "storage",
+        "icon": "key",
         "tone": "blue"
       },
       {

@@ -260,5 +260,49 @@
       "https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-changesets.html",
       "https://docs.aws.amazon.com/cli/latest/reference/s3/sync.html"
     ]
+  },
+  {
+    "lesson": "jenkins-fundamentals",
+    "verified": "2026-12-08",
+    "sources": [
+      "https://www.jenkins.io/doc/book/using/using-agents/",
+      "https://www.jenkins.io/doc/book/managing/plugins/",
+      "https://www.jenkins.io/doc/book/security/controller-isolation/"
+    ]
+  },
+  {
+    "lesson": "jenkinsfile",
+    "verified": "2026-12-08",
+    "sources": [
+      "https://www.jenkins.io/doc/book/pipeline/jenkinsfile/",
+      "https://www.jenkins.io/doc/book/pipeline/syntax/"
+    ]
+  },
+  {
+    "lesson": "jenkins-controls",
+    "verified": "2026-12-08",
+    "sources": [
+      "https://www.jenkins.io/doc/book/pipeline/syntax/",
+      "https://www.jenkins.io/doc/pipeline/steps/pipeline-input-step/"
+    ]
+  },
+  {
+    "lesson": "jenkins-aws",
+    "verified": "2026-12-08",
+    "sources": [
+      "https://docs.aws.amazon.com/cli/latest/userguide/cli-configure-role.html",
+      "https://www.jenkins.io/doc/book/security/controller-isolation/",
+      "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Invalidation.html"
+    ]
+  },
+  {
+    "lesson": "jenkins-operations",
+    "verified": "2026-12-08",
+    "sources": [
+      "https://www.jenkins.io/doc/book/system-administration/backing-up/",
+      "https://www.jenkins.io/doc/book/security/controller-isolation/",
+      "https://www.jenkins.io/doc/book/managing/plugins/",
+      "https://www.jenkins.io/doc/book/installing/docker/"
+    ]
   }
 ]

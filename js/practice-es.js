@@ -101,3 +101,95 @@ AWSL.es.practice = {
     ]
   }
 };
+
+/* Generated Jenkins decision exercises */
+Object.assign(AWSL.es.practice, {
+  "jenkins-agent": {
+    "title": "Encuentra el agente que falta",
+    "task": "El build permanece en cola: ningún agente conectado tiene la etiqueta solicitada. Elige una solución que mantenga los builds fuera del controlador.",
+    "hint": "Compara la etiqueta solicitada con las etiquetas y el estado de conexión de tus agentes.",
+    "goals": [
+      "Elige una corrección que resuelva la causa."
+    ],
+    "choices": [
+      {
+        "label": "Añade ejecutores al controlador.",
+        "feedback": "La etiqueta sigue sin coincidir y los builds compartirían el sistema de archivos del controlador."
+      },
+      {
+        "label": "Conecta un agente separado con la etiqueta y herramientas necesarias.",
+        "feedback": "Un agente linux-node conectado con un ejecutor disponible puede aceptar el trabajo."
+      },
+      {
+        "label": "Aumenta el tiempo de espera.",
+        "feedback": "Esperar más no crea un agente compatible."
+      }
+    ]
+  },
+  "jenkins-parallel": {
+    "title": "Espera las comprobaciones antes de publicar",
+    "task": "Deploy está en el mismo bloque parallel que Test. La publicación puede empezar antes de terminar las pruebas. ¿Dónde debe ir?",
+    "hint": "Las etapas hermanas dentro de parallel pueden coincidir; una etapa posterior al bloque espera a que termine.",
+    "goals": [
+      "Elige una corrección que resuelva la causa."
+    ],
+    "choices": [
+      {
+        "label": "Renombra Deploy a Release.",
+        "feedback": "Los nombres no cambian la ejecución paralela."
+      },
+      {
+        "label": "Añade una pausa antes de desplegar.",
+        "feedback": "Una pausa no es una dependencia; las pruebas pueden tardar más o fallar."
+      },
+      {
+        "label": "Coloca Deploy después de Checks y exige aprobación.",
+        "feedback": "La etapa paralela termina antes de iniciar la publicación con aprobación."
+      }
+    ]
+  },
+  "jenkins-cleanup": {
+    "title": "Limpia tras una prueba fallida",
+    "task": "La prueba falla y se omite la etapa Cleanup posterior; quedan archivos. Elige el manejo correcto al finalizar.",
+    "hint": "Una etapa normal depende del éxito anterior. Una condición post puede cubrir también el fallo.",
+    "goals": [
+      "Elige una corrección que resuelva la causa."
+    ],
+    "choices": [
+      {
+        "label": "Coloca deleteDir en post always.",
+        "feedback": "Con un espacio de trabajo asignado, always limpia tras éxito, fallo o cancelación. Archiva primero los diagnósticos."
+      },
+      {
+        "label": "Añade || true a la prueba.",
+        "feedback": "Eso oculta el fallo obligatorio y puede permitir una publicación inválida."
+      },
+      {
+        "label": "Usa post success para limpiar.",
+        "feedback": "success no cubre la prueba fallida de este caso."
+      }
+    ]
+  },
+  "jenkins-identity": {
+    "title": "Da identidad al agente AWS",
+    "task": "Un agente EC2 no encuentra credenciales AWS. El equipo propone copiar la configuración OIDC de GitHub Actions a Jenkins. Elige la preparación admitida por este laboratorio.",
+    "hint": "El solicitante es una carga EC2. No recibe automáticamente un token de GitHub.",
+    "goals": [
+      "Elige una corrección que resuelva la causa."
+    ],
+    "choices": [
+      {
+        "label": "Guarda claves AWS en Jenkinsfile.",
+        "feedback": "El historial del repositorio expondría credenciales permanentes."
+      },
+      {
+        "label": "Usa un perfil de instancia EC2 y un perfil de rol autorizado.",
+        "feedback": "La CLI obtiene credenciales temporales de metadatos y asume el rol autorizado. Limita el acceso a builds confiables."
+      },
+      {
+        "label": "Añade id-token: write de GitHub a Jenkinsfile.",
+        "feedback": "Esa sintaxis es de GitHub; no emite un token para Jenkins."
+      }
+    ]
+  }
+});

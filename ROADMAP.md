@@ -72,3 +72,14 @@ See docs/audit.md for versions, scope and limits. Live response headers, real de
 ## What could come next
 
 After live acceptance: immutable content promotion, richer hand-positioned scenes for advanced systems, deeper platform schema coverage, matrix/reusable-workflow expansion, explicit source-line selection from graph nodes, more CodeBuild failure policies, and CI/browser automation for optional IaC sample changes.
+
+
+## Jenkins expansion — December 8, 2026
+
+Added module 06 with five bilingual lessons and 40 steps, including explicit controller/agent, fork/join, failure cleanup, AWS role and recovery diagrams. Existing debug and systems modules are now numbered 07 and 08; lesson route IDs are unchanged. Course totals: 8 modules, 36 lessons, 230 steps, 14 exercises and 10 cheatsheets.
+
+Added four Jenkins decision exercises with Spanish feedback, reset and persisted completion; a copyable build-only Jenkinsfile; and an optional local lab guide in English and Spanish. Arbitrary Groovy parsing/execution is outside the browser tools. A live Jenkins controller was not started; the sample must be validated on the learner's configured Jenkins installation.
+
+Validation passed: content and diagram references, Spanish overlays and interface keys, existing pipeline fixtures plus Jenkins exercise data, contrast, security, deployment fake-CLI checks and allowlisted publishing build. Browser acceptance passed 808 route checks across desktop/mobile, both languages/themes, all lesson steps in the primary view, existing graph exercises, Jenkins wrong/correct feedback/reset/persistence, cheatsheets, accessibility interactions, reduced motion, storage denial and file/HTTP modes. Final Jenkins lesson and Spanish mobile exercise screenshots were inspected; a detected mobile exercise overflow was fixed.
+
+Publication uses the existing GitHub Pages workflow on pushes to main. AWS resources and the optional Jenkins lab are not provisioned by publishing the course.

@@ -203,3 +203,36 @@ The CDKTF deprecation and CodeCommit return were verified against HashiCorp and 
 ## Verification limits
 
 Official documentation review, source-link checks, static schema validation, local synthesis, browser tests and mocked CLI decisions are recorded separately. They do not establish a real AWS deployment, production security headers or teardown. Those checks remain pending the owner-run bootstrap.
+
+## Jenkins expansion — reviewed December 8, 2026
+
+### jenkins-fundamentals
+
+- [Official reference 1](https://www.jenkins.io/doc/book/using/using-agents/)
+- [Official reference 2](https://www.jenkins.io/doc/book/managing/plugins/)
+- [Official reference 3](https://www.jenkins.io/doc/book/security/controller-isolation/)
+
+### jenkinsfile
+
+- [Official reference 1](https://www.jenkins.io/doc/book/pipeline/jenkinsfile/)
+- [Official reference 2](https://www.jenkins.io/doc/book/pipeline/syntax/)
+
+### jenkins-controls
+
+- [Official reference 1](https://www.jenkins.io/doc/book/pipeline/syntax/)
+- [Official reference 2](https://www.jenkins.io/doc/pipeline/steps/pipeline-input-step/)
+
+### jenkins-aws
+
+- [Official reference 1](https://docs.aws.amazon.com/cli/latest/userguide/cli-configure-role.html)
+- [Official reference 2](https://www.jenkins.io/doc/book/security/controller-isolation/)
+- [Official reference 3](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Invalidation.html)
+
+### jenkins-operations
+
+- [Official reference 1](https://www.jenkins.io/doc/book/system-administration/backing-up/)
+- [Official reference 2](https://www.jenkins.io/doc/book/security/controller-isolation/)
+- [Official reference 3](https://www.jenkins.io/doc/book/managing/plugins/)
+- [Official reference 4](https://www.jenkins.io/doc/book/installing/docker/)
+
+The optional local lab and Jenkinsfile are documented samples, not a live Jenkins deployment. The browser exercises assess troubleshooting decisions and do not execute Groovy.

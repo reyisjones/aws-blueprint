@@ -3,7 +3,7 @@
 window.AWSL = window.AWSL || {};
 
 (function () {
-  var PLATFORM = { github: "GitHub Actions", azdo: "Azure DevOps", gitlab: "GitLab CI", codepipeline: "AWS CodePipeline" };
+  var PLATFORM = { github: "GitHub Actions", azdo: "Azure DevOps", gitlab: "GitLab CI", codepipeline: "AWS CodePipeline", jenkins: "Jenkins" };
   var FILE = { github: ".github/workflows/ci.yml", azdo: "azure-pipelines.yml", gitlab: ".gitlab-ci.yml", codepipeline: "pipeline.json" };
 
   function loadState() { try { return JSON.parse(localStorage.getItem("awsl.practice")) || { solved: {}, drafts: {} }; } catch (e) { return { solved: {}, drafts: {} }; } }
@@ -21,10 +21,10 @@ window.AWSL = window.AWSL || {};
     var next = AWSL.localExercise(AWSL.practice.find(function (x) { return !st.solved[x.id]; }) || AWSL.practice[0]);
     var html = '<div class="px">' +
       '<header class="pg-head"><div><h1>' + T("Practice") + "</h1>" +
-      '<p class="lead">' + T("Ten broken pipelines. Each one comes with a target graph and a list of goals: edit the YAML until the goals turn green. The checks run in your browser as you type.") + "</p></div>" +
+      '<p class="lead">' + T("Fix pipeline graphs and troubleshoot Jenkins scenarios. Edit the graph exercises or choose a Jenkins fix and read the feedback. All checks run locally in your browser.") + "</p></div>" +
       '<a class="btn primary" href="#/practice/' + next.id + '">' + (done ? T("Continue:") + " " + esc(next.title) : T("Start exercise 1")) + " " + I("arrowR", 16) + "</a></header>" +
       '<dl class="titleblock px-block"><div><dt>' + T("Exercises") + "</dt><dd>" + AWSL.practice.length + "</dd></div><div><dt>" + T("Solved") + "</dt><dd>" + done + "</dd></div>" +
-      "<div><dt>" + T("Platforms") + "</dt><dd>GitHub · CodePipeline · GitLab</dd></div><div><dt>" + T("Skills") + "</dt><dd>" + T("needs, stages, cycles, approvals, YAML syntax") + "</dd></div></dl>" +
+      "<div><dt>" + T("Platforms") + "</dt><dd>GitHub · CodePipeline · GitLab · Jenkins</dd></div><div><dt>" + T("Skills") + "</dt><dd>" + T("Dependencies, approvals, agents and failure handling") + "</dd></div></dl>" +
       '<ol class="px-list">';
     AWSL.practice.forEach(function (x0, i) {
       var x = AWSL.localExercise(x0), ok = !!st.solved[x.id];
@@ -41,6 +41,40 @@ window.AWSL = window.AWSL || {};
   }
 
   /* ---------- exercise ---------- */
+  function renderDecision(view, ui, x0) {
+    var T = AWSL.T, esc = ui.esc, x = AWSL.localExercise(x0), idx = AWSL.practice.indexOf(x0);
+    var next = AWSL.practice[idx + 1], lesson = AWSL.L(x.lesson), scene = lesson.scene;
+    view.innerHTML = '<div class="px"><header class="titleblock"><h1>' + esc(x.title) + '</h1><p class="lead">' + x.task + '</p><p>Jenkins · ' + T(x.level) + '</p></header>' +
+      '<div class="pg-grid jenkins-grid"><section class="card jenkins-question"><h2>' + T("Choose the fix") + '</h2><p>' + T("These scenarios check your decision; they do not execute or validate arbitrary Jenkinsfiles.") + '</p><div class="code"><div class="code-title">Jenkins / AWS</div><pre>' + ui.highlight(x.start, 'groovy') + '</pre></div>' +
+      '<form id="jenkinsAnswer"><fieldset><legend>' + T("Which change addresses the cause?") + '</legend>' + x.choices.map(function (c, i) { return '<label class="jenkins-choice"><input type="radio" name="fix" value="' + i + '" required> <span>' + esc(c.label) + '</span></label>'; }).join('') +
+      '</fieldset><button class="btn primary" type="submit">' + T("Check answer") + '</button></form><p id="jenkinsFeedback" role="status" aria-live="polite"></p><div id="pxDone" class="px-done" hidden></div>' +
+      '<details><summary>' + T("Hint") + '</summary><p>' + x.hint + '</p></details><div id="jenkinsFix" class="code" hidden></div></section>' +
+      '<section class="card jenkins-question"><h2>' + T("Trace the affected components") + '</h2><div class="svg-wrap"><svg id="jenkinsDiagram" role="img" aria-label="' + esc(lesson.title) + '"></svg></div><p><a href="#/' + x.lesson + '/1">' + T("Review the lesson") + '</a></p></section></div>' +
+      '<div class="px-actions"><button id="jenkinsReset" class="btn">' + T("Start over") + '</button><a class="btn" href="#/practice">' + T("All exercises") + '</a>' +
+      (next ? '<a class="btn primary" href="#/practice/' + next.id + '">' + T("Next:") + ' ' + esc(AWSL.localExercise(next).title) + '</a>' : '') + '</div></div>';
+    var svg = document.getElementById('jenkinsDiagram'), diagram = new AWSL.Diagram(svg, scene);
+    function fit() { AWSL.fitSvg(svg, scene.w, 0.6); }
+    function draw(solved) { var status = {}; x.focus.forEach(function (id) { status[id] = solved ? 'ok' : 'wait'; }); diagram.apply({visible:new Set(scene.nodes.map(function (n) { return n.id; })),focus:new Set(x.focus),status:status,flows:[]}); fit(); }
+    function showAnswer(choice) {
+      var done = document.getElementById('pxDone'), fix = document.getElementById('jenkinsFix');
+      document.getElementById('jenkinsFeedback').textContent = (choice.correct ? T("Correct.") : T("Try again.")) + ' ' + choice.feedback;
+      done.hidden = !choice.correct; done.textContent = T("Solved");
+      fix.hidden = !choice.correct; fix.innerHTML = choice.correct ? '<div class="code-title">' + T("Solution") + '</div><pre>' + ui.highlight(choice.code, 'groovy') + '</pre>' : '';
+      draw(choice.correct);
+      if (choice.correct) { var s = loadState(); s.solved[x.id] = true; saveState(s); }
+    }
+    document.getElementById('jenkinsAnswer').onsubmit = function (e) { e.preventDefault(); var chosen = view.querySelector('input[name="fix"]:checked'); if (chosen) showAnswer(x.choices[Number(chosen.value)]); };
+    document.getElementById('jenkinsReset').onclick = function () {
+      var s = loadState(); delete s.solved[x.id]; saveState(s);
+      document.getElementById('jenkinsAnswer').reset(); document.getElementById('jenkinsFeedback').textContent = '';
+      document.getElementById('pxDone').hidden = true; document.getElementById('jenkinsFix').hidden = true; draw(false);
+    };
+    window.addEventListener('resize', fit); draw(false);
+    if (loadState().solved[x.id]) { var i = x.choices.findIndex(function (c) { return c.correct; }); view.querySelector('input[value="' + i + '"]').checked = true; showAnswer(x.choices[i]); }
+    window.scrollTo(0, 0);
+    return {destroy:function () { window.removeEventListener('resize', fit); },title:x.title};
+  }
+
   function renderExercise(view, ui, x0) {
     var I = AWSL.icon, esc = ui.esc, T = AWSL.T, st = loadState(), x = AWSL.localExercise(x0);
     var idx = AWSL.practice.indexOf(x0), nextX = AWSL.practice[idx + 1] && AWSL.localExercise(AWSL.practice[idx + 1]);
@@ -170,6 +204,6 @@ window.AWSL = window.AWSL || {};
 
   AWSL.renderPractice = function (view, ui, id) {
     var x = AWSL.practice.find(function (e) { return e.id === id; });
-    return x ? renderExercise(view, ui, x) : renderIndex(view, ui);
+    return x ? (x.type === 'decision' ? renderDecision(view, ui, x) : renderExercise(view, ui, x)) : renderIndex(view, ui);
   };
 })();

@@ -267,3 +267,7 @@ step('Save what will be reviewed','Guarda lo que se revisa','The preview job bui
 step('Approval protects production','La aprobación protege producción','The production environment requires an owner-configured reviewer. The role trust accepts only this repository environment. The setup guide includes both sides.','production requiere un revisor configurado. La confianza acepta solo este entorno del repositorio. La guía incluye ambas configuraciones.'),
 step('Use the exact reviewed inputs','Usa las entradas revisadas','The deploy job downloads the artifact, verifies its manifest, executes the saved change set and publishes only its built files. Empty change sets still allow file publication.','El job descarga el artefacto, verifica manifiesto, ejecuta el conjunto guardado y publica esos archivos. Sin cambios de infraestructura aún puede publicar contenido.'),
 step('Verify before calling it live','Verifica antes de declararlo publicado','The smoke script checks the title, assets and security headers over HTTPS. See docs/aws-setup.md for owner-run setup and docs/deployment.md for execution and recovery.','La prueba comprueba título, archivos y cabeceras por HTTPS. Consulta docs/aws-setup.md para preparación y docs/deployment.md para ejecución y recuperación.')],[GH,CS,'https://docs.aws.amazon.com/cli/latest/reference/s3/sync.html'],mode='pipeline')
+
+# Additional platform lessons share the same bilingual authoring contract.
+from jenkins_content import register as register_jenkins
+register_jenkins(add, step)

@@ -13,7 +13,7 @@ const ROOT=path.resolve(__dirname,'..');const OUT=process.env.SCREENSHOT_DIR||pa
  page.on('pageerror',e=>errors.push(e.message));page.on('console',m=>{if(m.type()==='error')errors.push(m.text())});page.on('request',r=>{if(/^https?:/.test(r.url())&&!r.url().startsWith('http://127.0.0.1:'))external.push(r.url())});
  const disk='file://'+path.join(ROOT,'index.html');await page.goto(disk);await page.locator('h1').waitFor();await page.evaluate(()=>document.fonts.ready);
  const lessons=await page.evaluate(()=>AWSL.flatLessons().map(l=>({id:l.id,count:AWSL.lessons[l.id].steps.length})));
- assert.equal(lessons.length,31);
+ assert.equal(lessons.length,36);
  async function route(hash){await page.evaluate(h=>{location.hash=h},hash);await page.waitForTimeout(12);visited++;}
  for(const width of [1440,375])for(const lang of ['en','es'])for(const theme of ['light','dark']){
   await page.setViewportSize({width,height:1000});await page.evaluate(({lang,theme})=>{AWSL.setLang(lang);document.documentElement.dataset.theme=theme;location.hash='#/'}, {lang,theme});await page.reload();await page.locator('h1').waitFor();
@@ -35,8 +35,22 @@ const ROOT=path.resolve(__dirname,'..');const OUT=process.env.SCREENSHOT_DIR||pa
  const gate='name: test\non: [push]\njobs:\n  build:\n    runs-on: ubuntu-latest\n    steps: [{run: echo build}]\n  approve:\n    needs: build\n    environment: production\n    runs-on: ubuntu-latest\n    steps: [{run: echo approve}]\n  deploy:\n    needs: approve\n    runs-on: ubuntu-latest\n    steps: [{run: echo deploy}]\n';
  await page.locator('#code').fill(gate);await page.waitForTimeout(350);await page.locator('#runBtn').click();await page.locator('#gateBar').waitFor({state:'visible',timeout:15000});await page.locator('#approveBtn').click();await page.waitForFunction(()=>document.querySelector('#runStatus').textContent.startsWith('Succeeded'),null,{timeout:20000});
  await page.locator('#failSel').selectOption('build');await page.locator('#runBtn').click();await page.waitForFunction(()=>document.querySelector('#runStatus').textContent.startsWith('Failed'),null,{timeout:15000});assert((await page.locator('#pgDiagram .st-skip').count())>=1);
- const exercises=await page.evaluate(()=>AWSL.practice.map(x=>({id:x.id,solution:x.solution})));
+ const exercises=await page.evaluate(()=>AWSL.practice.filter(x=>x.type!=='decision').map(x=>({id:x.id,solution:x.solution})));
  for(const x of exercises){await route('#/practice/'+x.id);await page.locator('#pxCode').fill(x.solution);await page.waitForTimeout(350);assert(await page.locator('#pxDone').isVisible(),x.id+' not solved')}
+ const decisions=await page.evaluate(()=>AWSL.practice.filter(x=>x.type==='decision').map(x=>({id:x.id,correct:x.choices.findIndex(c=>c.correct),wrong:x.choices.findIndex(c=>!c.correct)})));
+ for(const width of [1440,375])for(const lang of ['en','es']) {
+  await page.setViewportSize({width,height:1000});await page.evaluate(l=>AWSL.setLang(l),lang);
+  for(const x of decisions) {
+   await route('#/practice/'+x.id);await page.locator('#jenkinsReset').click();
+   await page.locator('input[name="fix"][value="'+x.wrong+'"]').check();await page.locator('#jenkinsAnswer button').click();assert(await page.locator('#pxDone').isHidden(),x.id+' wrong choice solved');
+   assert((await page.locator('#jenkinsFeedback').innerText()).length>10);
+   await page.locator('input[name="fix"][value="'+x.correct+'"]').check();await page.locator('#jenkinsAnswer button').click();assert(await page.locator('#pxDone').isVisible(),x.id+' correct choice not solved');
+   assert.equal(await page.locator('#jenkinsDiagram .node').count(),6);
+   await page.reload();await page.locator('#pxDone').waitFor({state:'visible'});
+   assert(!(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1)),'Jenkins exercise overflow '+width+'/'+lang+'/'+x.id);
+  }
+ }
+ await page.setViewportSize({width:1440,height:1000});await page.evaluate(()=>AWSL.setLang('en'));
  for(const id of await page.evaluate(()=>AWSL.cheatsheets.map(x=>x.id))){await route('#/cheatsheets/'+id);assert(await page.locator('#csTitle').innerText())}
  await page.emulateMedia({reducedMotion:'reduce'});await route('#/static-website/3');assert.equal(await page.locator('#diagram animateMotion').count(),0,'reduced-motion SVG traffic');
  // A literal HTML-looking job name must be rendered as text.
@@ -45,6 +59,6 @@ const ROOT=path.resolve(__dirname,'..');const OUT=process.env.SCREENSHOT_DIR||pa
  const blocked=await context.newPage();blocked.on('pageerror',e=>errors.push('storage: '+e.message));await blocked.addInitScript(()=>{Object.defineProperty(window,'localStorage',{get(){throw new DOMException('Unavailable','SecurityError')}})});await blocked.goto(disk);assert(await blocked.locator('h1').innerText());await blocked.close();
  // Check localhost separately from file://.
  const hosted='http://127.0.0.1:'+server.address().port+'/';for(const h of ['#/','#/aws-hierarchy/1','#/playground','#/practice/gh-wait','#/cheatsheets/oidc','#/legal']){await page.goto(hosted+h);await page.locator('h1').waitFor()}
- assert.deepEqual(external,[],'unexpected offsite requests');assert.deepEqual(errors,[],'browser errors');console.log(`Browser: ${visited} route checks; 31 lessons, both languages/themes at 1440px/375px, simulator approval/failure, 10 exercise solutions, 9 sheets, focus, reduced motion, storage denial, injection and file/HTTP modes passed.`);
+ assert.deepEqual(external,[],'unexpected offsite requests');assert.deepEqual(errors,[],'browser errors');console.log(`Browser: ${visited} route checks; 36 lessons, both languages/themes at 1440px/375px, simulator approval/failure, 10 graph solutions, 4 Jenkins scenarios, 10 sheets, focus, reduced motion, storage denial, injection and file/HTTP modes passed.`);
  } finally {await browser.close();await new Promise(r=>server.close(r));}
 })().catch(e=>{console.error(e);process.exitCode=1});

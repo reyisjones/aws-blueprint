@@ -18,14 +18,22 @@ Use ←/→ to step, R to replay, Space to pause and Ctrl/Cmd K to search. The h
 
 ## Included
 
-- Seven modules, 31 lessons and 190 steps, with English source and Spanish text-only overlays.
+- Eight modules, 36 lessons and 230 steps, with English source and Spanish text-only overlays.
 - Playground for GitHub Actions, AWS CodePipeline, CodeBuild buildspec and GitLab CI, with line-numbered diagnostics and run simulation. The inherited Azure DevOps adapter remains available internally.
-- Ten fix-the-graph exercises: four GitHub, three CodePipeline and three GitLab.
-- Nine printable Cheatsheets with copyable, shared code.
+- Fourteen exercises: ten editable pipeline graphs (GitHub, CodePipeline and GitLab) and four Jenkins troubleshooting scenarios with feedback and diagrams.
+- Ten printable Cheatsheets with copyable, shared code.
 - Equivalent CloudFormation, Terraform/OpenTofu and TypeScript AWS CDK private-site samples, CI examples, original concept icons, cost notes and teardown scripts.
 - A protected GitHub Actions AWS deployment workflow and owner-run OIDC bootstrap instructions.
 
 The implementation is ready for local use. AWS deployment has **not** run in your account. The capstone describes the implemented workflow and labels its first live run as pending. See [ROADMAP.md](ROADMAP.md) for evidence and remaining live checks.
+
+## Jenkins module
+
+Five bilingual lessons cover controller/agents/triggers, a first Jenkinsfile, parallel checks and approval, AWS workload roles and S3/CloudFront publishing, and operations with an optional local lab. Each lesson uses animated step-through diagrams. The Jenkins cheatsheet includes a complete build-only Jenkinsfile; Practice has four scenarios about missing agents, parallel release ordering, failure cleanup and temporary AWS identity.
+
+Jenkins practice evaluates your choices and explains corrections; it does not execute or validate arbitrary Groovy. The Playground continues to support its listed YAML/JSON formats. Run Jenkins separately only if you want the optional lab: [setup in English and Spanish](samples/jenkins/README.md), [sample Jenkinsfile](samples/jenkins/Jenkinsfile). The live website remains on GitHub Pages.
+
+Jenkins lesson source is `tools/jenkins_content.py`, registered by `tools/lesson_content.py`. Generate lessons with `python3 tools/make_lessons.py`. Exercise source is `tools/make_jenkins_practice.py`; run it to update the shared practice data and Spanish overlay. Generate cheatsheets with `python3 tools/make_cheatsheets.py`.
 
 ## Build and checks
 
@@ -50,7 +58,7 @@ python3 tools/check_links.py       # explicit network check for official sources
 cfn-lint samples/infra/site.yaml samples/infra/bootstrap.yaml samples/codepipeline/pipeline.yaml
 ```
 
-The browser suite, `node tools/check_browser.cjs`, needs a separately installed Playwright environment. You may set `PLAYWRIGHT_MODULE`, `BROWSER_EXECUTABLE` and `SCREENSHOT_DIR` when using an existing installation. It checks file/HTTP modes, 681 routes, themes, languages, mobile overflow, simulation, exercises, keyboard focus, storage denial, reduced motion and escaped pasted labels. No browser test dependency ships in the site.
+The browser suite, `node tools/check_browser.cjs`, needs a separately installed Playwright environment. You may set `PLAYWRIGHT_MODULE`, `BROWSER_EXECUTABLE` and `SCREENSHOT_DIR` when using an existing installation. It checks file/HTTP modes, all lesson routes, themes, languages, mobile overflow, simulation, exercises, keyboard focus, storage denial, reduced motion and escaped pasted labels. Jenkins scenarios additionally check wrong/correct answers, reset and persistence in both languages on desktop and mobile. No browser test dependency ships in the site.
 
 ## Add or edit a lesson
 

@@ -136,8 +136,36 @@ AWSL.modules = [
     ]
   },
   {
-    "id": "debug",
+    "id": "jenkins",
     "n": "06",
+    "title": "Jenkins",
+    "color": "var(--accent)",
+    "lessons": [
+      {
+        "id": "jenkins-fundamentals",
+        "title": "Jenkins: Controller, Agents & Triggers"
+      },
+      {
+        "id": "jenkinsfile",
+        "title": "Your First Jenkinsfile"
+      },
+      {
+        "id": "jenkins-controls",
+        "title": "Jenkins: Parallel Work, Gates & Cleanup"
+      },
+      {
+        "id": "jenkins-aws",
+        "title": "Jenkins with AWS: Roles & Publishing"
+      },
+      {
+        "id": "jenkins-operations",
+        "title": "Operating Jenkins & an Optional Local Lab"
+      }
+    ]
+  },
+  {
+    "id": "debug",
+    "n": "07",
     "title": "Visualize & Debug",
     "color": "var(--accent)",
     "lessons": [
@@ -161,7 +189,7 @@ AWSL.modules = [
   },
   {
     "id": "systems",
-    "n": "07",
+    "n": "08",
     "title": "Whole Systems",
     "color": "var(--accent)",
     "lessons": [

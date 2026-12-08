@@ -67,7 +67,7 @@ AWSL.registerLesson({
         "w": 230,
         "h": 76,
         "label": "Approve",
-        "icon": "globe",
+        "icon": "shield",
         "tone": "purple"
       },
       {

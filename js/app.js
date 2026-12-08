@@ -121,7 +121,7 @@
       '<figure class="cover-figure">' + heroArt() + "<figcaption>" + T("The workload you will build: a private bucket, CDN and deployment pipeline, deployed from Git.") + "</figcaption></figure>" +
       '<dl class="titleblock cover-block"><div><dt>' + T("Modules") + "</dt><dd>" + AWSL.modules.length + "</dd></div><div><dt>" + T("Lessons") + "</dt><dd>" + flat.length +
       "</dd></div><div><dt>" + T("Practice") + "</dt><dd>" + T("{n} exercises", { n: AWSL.practice.length }) + "</dd></div><div><dt>" + T("Your progress") + "</dt><dd>" + T("{n} done", { n: done }) + "</dd></div>" +
-      "<div><dt>" + T("Platforms") + "</dt><dd>GitHub · AWS · GitLab</dd></div></dl></section>";
+      "<div><dt>" + T("Platforms") + "</dt><dd>GitHub · AWS · GitLab · Jenkins</dd></div></dl></section>";
     html += '<section class="contents" aria-labelledby="contentsTitle"><h2 id="contentsTitle">' + T("Contents") + '</h2><div class="contents-grid">';
     AWSL.modules.forEach(function (m) {
       html += '<section class="module"><h3><span class="mod-n">' + m.n + "</span>" + esc(AWSL.moduleTitle(m)) + "</h3><ol>";
@@ -139,7 +139,7 @@
       "<div><dt>" + T("The notes") + "</dt><dd>" + T("One idea per step, with the key takeaway and, where it helps, the real CloudFormation, YAML or CLI code.") + "</dd></div>" +
       "<div><dt>" + T("The controls") + "</dt><dd>" + T("<kbd>←</kbd> <kbd>→</kbd> step, <kbd>R</kbd> replay, <kbd>Space</kbd> pause, <kbd>Ctrl K</kbd> search. Progress is saved in this browser.") + "</dd></div>" +
       "<div><dt>" + T("The Playground") + "</dt><dd>" + T("Paste any GitHub Actions, CodePipeline, buildspec or GitLab CI file to see its job graph, find mistakes and simulate a run.") + ' <a href="#/playground">' + T("Open it") + "</a>.</dd></div>" +
-      "<div><dt>" + T("Practice") + "</dt><dd>" + T("{n} broken pipelines to fix. Each goal turns green as your graph comes to match the target.", { n: AWSL.practice.length }) + ' <a href="#/practice">' + T("Start practising") + "</a>.</dd></div>" +
+      "<div><dt>" + T("Practice") + "</dt><dd>" + T("{n} exercises covering pipeline graphs and Jenkins troubleshooting.", { n: AWSL.practice.length }) + ' <a href="#/practice">' + T("Start practising") + "</a>.</dd></div>" +
       "</dl></section>";
     html += "<footer class='foot'><p>" + T("Open source, public domain (CC0 1.0): no ownership claimed. Not affiliated with or endorsed by Amazon Web Services, GitHub, GitLab or HashiCorp.") +
       '</p><p><a href="#/legal">' + T("Legal, licences and privacy") + '</a> · <a href="mailto:info@techtaris.net">info@techtaris.net</a></p></footer></div>';

@@ -643,3 +643,14 @@ svg.paused * { animation-play-state: paused !important; }
 .stepper li { position: static; }
 .stepper li em { left: 0; right: 0; display: none; white-space: normal; text-align: center; }
 .stepper li.current em { display: block; }
+/* Jenkins decision exercises share the existing Practice cards and diagram engine. */
+.jenkins-question { padding: 1.25rem; min-width: 0; }
+.jenkins-question fieldset { border: 0; padding: 0; margin: 1rem 0; min-width: 0; }
+.jenkins-question legend { font-weight: 600; margin-bottom: .75rem; }
+.jenkins-choice { display: flex; align-items: baseline; gap: .6rem; padding: .8rem; margin-bottom: .5rem; border: 1px solid var(--border); border-radius: .4rem; cursor: pointer; }
+.jenkins-choice input { flex: 0 0 auto; }
+.jenkins-choice:focus-within { outline: 2px solid var(--accent); outline-offset: 2px; }
+.jenkins-question details { margin: 1rem 0; }
+.jenkins-question summary { cursor: pointer; }
+
+.jenkins-question .svg-wrap { overflow-x: auto; overscroll-behavior-x: contain; }

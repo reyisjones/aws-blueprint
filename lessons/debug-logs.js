@@ -37,7 +37,7 @@ AWSL.registerLesson({
         "w": 230,
         "h": 76,
         "label": "Failure",
-        "icon": "building",
+        "icon": "logs",
         "tone": "gray"
       },
       {

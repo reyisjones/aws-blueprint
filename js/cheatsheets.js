@@ -296,6 +296,59 @@ AWSL.cheatsheets = [
         }
       }
     ]
+  },
+  {
+    "id": "jenkins",
+    "title": "Jenkins Declarative Pipeline",
+    "icon": "sheet",
+    "intro": "A complete build-only Jenkinsfile. Configure a separate linux-node agent with Git, Node 24 and Python 3. Jenkins is optional; the browser course needs no server.",
+    "blocks": [
+      {
+        "code": {
+          "lang": "groovy",
+          "title": "Build, check and archive; no AWS deployment",
+          "text": "// Pipeline from SCM. Agent prerequisites: Git, Node 24, Python 3, POSIX shell.\n// Configure a separate agent labelled linux-node; keep controller executors at zero.\n// This example builds and archives the course. It does not deploy to AWS.\npipeline {\n  agent { label 'linux-node' }\n  options {\n    skipDefaultCheckout()\n    disableConcurrentBuilds()\n    timeout(time: 15, unit: 'MINUTES')\n    buildDiscarder(logRotator(numToKeepStr: '10', artifactNumToKeepStr: '3'))\n  }\n  stages {\n    stage('Checkout') {\n      steps { checkout scm }\n    }\n    stage('Build') {\n      steps { sh 'node tools/build_site.js' }\n    }\n    stage('Checks') {\n      parallel {\n        stage('Content') {\n          steps {\n            sh 'node tools/check_content.js'\n            sh 'node tools/check_es.js'\n          }\n        }\n        stage('Pipelines and security') {\n          steps {\n            sh 'node tools/check_pipelines.js'\n            sh 'node tools/check_contrast.js'\n            sh 'node tools/check_security.js'\n            sh 'python3 tools/check_deploy.py'\n          }\n        }\n      }\n    }\n    stage('Archive') {\n      steps { archiveArtifacts artifacts: '_site/**', fingerprint: true }\n    }\n  }\n  post {\n    always { deleteDir() }\n  }\n}\n"
+        }
+      },
+      {
+        "table": {
+          "cols": [
+            "Item",
+            "Meaning"
+          ],
+          "rows": [
+            [
+              "agent",
+              "Selects where steps execute; keep builds off the controller."
+            ],
+            [
+              "stages / steps",
+              "Named work groups and their commands."
+            ],
+            [
+              "parallel",
+              "Independent checks overlap; the next stage waits for the group."
+            ],
+            [
+              "input / when",
+              "Approval and routing; configure permissions separately."
+            ],
+            [
+              "archiveArtifacts",
+              "Retains the built output for inspection."
+            ],
+            [
+              "post always",
+              "Completion handling after success, failure or abort."
+            ],
+            [
+              "AWS identity",
+              "Use a trusted workload role; GitHub OIDC settings do not transfer automatically."
+            ]
+          ]
+        }
+      }
+    ]
   }
 ];
 

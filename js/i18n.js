@@ -80,6 +80,7 @@ window.AWSL = window.AWSL || {};
     if (!o) return x;
     var c = {}; Object.keys(x).forEach(function (k) { c[k] = x[k]; });
     c.title = o.title || x.title; c.task = o.task || x.task; c.hint = o.hint || x.hint;
+    if (o.choices) c.choices = x.choices.map(function (choice, i) { return Object.assign({}, choice, o.choices[i]); });
     if (o.goals) c.goals = x.goals.map(function (g, i) { var h = {}; Object.keys(g).forEach(function (k) { h[k] = g[k]; }); h.label = o.goals[i] || g.label; return h; });
     return c;
   };
