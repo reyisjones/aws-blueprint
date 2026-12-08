@@ -4,7 +4,43 @@ The course, diagrams and Practice work without Jenkins. This lab runs a separate
 
 El curso, los diagramas y Práctica funcionan sin Jenkins. Este laboratorio ejecuta un controlador separado en tu equipo y genera el curso sin credenciales AWS ni despliegue. Necesita Docker, internet para imágenes/complementos, disco y memoria. Los comandos son para shells macOS/Linux. Revisa por separado la licencia Docker de tu organización.
 
-## Start / Iniciar
+## Automated local setup / Preparación local automatizada
+
+The tested Docker Compose setup creates an authenticated controller on localhost and a separate `linux-node` container with Git, Node 24, Python 3 and Java. It creates the SCM-backed course job automatically, gives the controller zero executors and does not mount your repository, Docker socket or AWS credentials into either container. Run from the repository root:
+
+La preparación probada con Docker Compose crea un controlador autenticado local y un contenedor `linux-node` separado con Git, Node 24, Python 3 y Java. Crea el job SCM automáticamente, deja cero ejecutores en el controlador y no monta el repositorio, socket Docker ni credenciales AWS. Ejecuta desde la raíz del repositorio:
+
+```sh
+python3 samples/jenkins/local/lab.py prepare
+docker compose -f samples/jenkins/local/compose.yaml build
+docker compose -f samples/jenkins/local/compose.yaml up -d controller
+python3 samples/jenkins/local/lab.py bootstrap
+docker compose -f samples/jenkins/local/compose.yaml up -d agent
+python3 samples/jenkins/local/lab.py test
+```
+
+Open <http://localhost:8081/job/aws-blueprint-course/>. Username: `blueprint-admin`. The generated password is in `.jenkins-lab/secrets/admin-password`; keep it local. The verification API token, agent secret and build evidence are also inside ignored `.jenkins-lab/`. Its directory is owner-only; the two Docker-mounted secret files are container-readable. The helper never prints credential values. This lab reserves container names `aws-blueprint-jenkins` and `aws-blueprint-jenkins-agent` and port 8081; stop a manual lab using that name before using Compose.
+
+Abre <http://localhost:8081/job/aws-blueprint-course/>. Usuario: `blueprint-admin`. La contraseña generada está en `.jenkins-lab/secrets/admin-password`; mantenla local. El token API, secreto del agente y evidencia también están en `.jenkins-lab/`, excluido de Git. Solo el propietario accede al directorio; los dos archivos montados son legibles dentro de los contenedores. La herramienta no imprime secretos. Este laboratorio reserva los nombres `aws-blueprint-jenkins` y `aws-blueprint-jenkins-agent` y el puerto 8081; detén primero cualquier laboratorio manual con ese nombre.
+
+`lab.py test` starts a real build from the GitHub SCM Jenkinsfile, waits for completion, checks every reported stage, archived files and representative file hashes, and verifies workspace deletion. It also verifies anonymous API denial and the controller executor count. Evidence is saved under `.jenkins-lab/reports/`. Base image tags and unpinned plugin releases can advance; the validation report records the tested runtime and plugin inventory. This configuration is for a local learning lab.
+
+`lab.py test` inicia un build real desde el Jenkinsfile en GitHub, espera, comprueba etapas, archivos archivados y hashes representativos y verifica la limpieza. También comprueba la denegación de API anónima y los ejecutores del controlador. Guarda evidencia en `.jenkins-lab/reports/`. Las etiquetas de imágenes y versiones de complementos pueden avanzar; el informe registra el entorno probado. Esta configuración es para aprendizaje local.
+
+```sh
+# Stop both containers, retain jobs and archives / Detén y conserva datos:
+docker compose -f samples/jenkins/local/compose.yaml stop
+# Resume / Continuar:
+docker compose -f samples/jenkins/local/compose.yaml start
+# Remove containers/network, retain named volumes / Eliminar conservando volúmenes:
+docker compose -f samples/jenkins/local/compose.yaml down
+```
+
+See [the live validation report](../../../docs/jenkins-validation.md). Do not run `down --volumes` unless you intend to permanently discard the lab's jobs, archives and agent data. Keep `.jenkins-lab/secrets/` while retaining the controller volume.
+
+Consulta [el informe de validación real](../../../docs/jenkins-validation.md). No ejecutes `down --volumes` salvo que quieras borrar permanentemente los jobs, archivos y datos del agente. Conserva `.jenkins-lab/secrets/` mientras mantengas el volumen del controlador.
+
+## Manual controller setup / Preparación manual del controlador
 
 ```sh
 docker volume create aws-blueprint-jenkins
@@ -38,9 +74,9 @@ Create a **Pipeline** job, select **Pipeline script from SCM → Git**, reposito
 
 Crea un job **Pipeline**, selecciona **Pipeline script from SCM → Git**, repositorio `https://github.com/reyisjones/aws-blueprint.git`, rama `*/main` y ruta `samples/jenkins/Jenkinsfile`. El repositorio público no necesita token GitHub. Pulsa **Build Now**. Comprueba Checkout, Build, Checks paralelos y Archive; inspecciona `_site` archivado. La limpieza borra el espacio de trabajo; los archivos archivados siguen la retención.
 
-This example is authored against the official syntax; it has not been executed on a live Jenkins installation as part of the website checks. Validate it on your configured Jenkins before adapting it. The browser exercises assess decisions and do not parse or execute arbitrary Groovy. The Playground supports the listed YAML/JSON platforms only.
+The sample completed a real end-to-end run on Jenkins 2.580.3 on December 8, 2026; see the validation report above. Validate it on your own configured Jenkins before adapting it. The browser exercises assess decisions and do not parse or execute arbitrary Groovy. The Playground supports the listed YAML/JSON platforms only.
 
-El ejemplo sigue la sintaxis oficial; las comprobaciones web no lo ejecutan en una instalación Jenkins real. Valídalo en tu Jenkins antes de adaptarlo. Los ejercicios evalúan decisiones y no ejecutan ni analizan Groovy arbitrario. Playground admite solo las plataformas YAML/JSON indicadas.
+El ejemplo completó una ejecución real en Jenkins 2.580.3 el 8 de diciembre de 2026; consulta el informe anterior. Valídalo en tu propia instalación antes de adaptarlo. Los ejercicios evalúan decisiones y no ejecutan ni analizan Groovy arbitrario. Playground admite solo las plataformas YAML/JSON indicadas.
 
 ## Stop / Detener
 

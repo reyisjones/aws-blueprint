@@ -83,3 +83,8 @@ Added four Jenkins decision exercises with Spanish feedback, reset and persisted
 Validation passed: content and diagram references, Spanish overlays and interface keys, existing pipeline fixtures plus Jenkins exercise data, contrast, security, deployment fake-CLI checks and allowlisted publishing build. Browser acceptance passed 808 route checks across desktop/mobile, both languages/themes, all lesson steps in the primary view, existing graph exercises, Jenkins wrong/correct feedback/reset/persistence, cheatsheets, accessibility interactions, reduced motion, storage denial and file/HTTP modes. Final Jenkins lesson and Spanish mobile exercise screenshots were inspected; a detected mobile exercise overflow was fixed.
 
 Publication uses the existing GitHub Pages workflow on pushes to main. AWS resources and the optional Jenkins lab are not provisioned by publishing the course.
+
+
+## Docker Jenkins validation — December 8, 2026
+
+Completed the optional lab on Jenkins 2.580.3 with an authenticated localhost controller and separate Docker agent. Build 1 of source revision 8a797a05988f53d437d4ae0881099d09bcfd3810 passed every stage, archived 118 files and removed the agent workspace. Added reproducible Compose setup, a private-credential bootstrap/test helper and docs/jenkins-validation.md. Course lessons now link the report and show the Compose setup. Secrets, runtime state and raw local logs remain excluded from Git and the publishing allowlist.

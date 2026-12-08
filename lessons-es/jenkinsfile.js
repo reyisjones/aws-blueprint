@@ -91,7 +91,7 @@ AWSL.registerLessonEs("jenkinsfile", {
       "short": "Lee el ejemplo completo",
       "title": "Lee el ejemplo completo",
       "body": [
-        "El ejemplo samples/jenkins/Jenkinsfile genera y comprueba este curso sin desplegar. Usa la hoja de referencia de Jenkins para copiar el código y Práctica para manejar fallos.",
+        "El ejemplo se ejecutó en Jenkins 2.580.3 el 8 de diciembre de 2026: todas las etapas pasaron, se archivaron 118 archivos y se verificó la limpieza. Lee el <a href=\"https://github.com/reyisjones/aws-blueprint/blob/main/docs/jenkins-validation.md\" target=\"_blank\" rel=\"noopener noreferrer\">informe de validación</a>. Repasa el pipeline con la hoja de referencia y Práctica.",
         "Lee la <a href=\"https://www.jenkins.io/doc/book/pipeline/jenkinsfile/\" target=\"_blank\" rel=\"noopener noreferrer\">referencia oficial</a>. Verificada el 8 de diciembre de 2026.",
         "Continúa con <a href=\"#/practice/jenkins-cleanup\">Práctica Jenkins</a>, la <a href=\"#/cheatsheets/jenkins\">hoja de referencia</a> o el <a href=\"https://github.com/reyisjones/aws-blueprint/blob/main/samples/jenkins/README.md\" target=\"_blank\" rel=\"noopener noreferrer\">laboratorio local opcional</a>."
       ],

@@ -404,7 +404,7 @@ AWSL.registerLesson({
         "n5": "ok"
       },
       "body": [
-        "The repository sample samples/jenkins/Jenkinsfile builds and checks this course without deploying. Use the Jenkins cheatsheet for a copyable reference and Practice for failure handling.",
+        "The sample completed a real Jenkins 2.580.3 run on December 8, 2026: all stages passed, 118 files were archived and workspace cleanup was verified. Read the <a href=\"https://github.com/reyisjones/aws-blueprint/blob/main/docs/jenkins-validation.md\" target=\"_blank\" rel=\"noopener noreferrer\">validation report</a>. Use the cheatsheet and Practice to review the pipeline.",
         "Read the <a href=\"https://www.jenkins.io/doc/book/pipeline/jenkinsfile/\" target=\"_blank\" rel=\"noopener noreferrer\">official reference</a>. Verified December 8, 2026.",
         "Continue with <a href=\"#/practice/jenkins-cleanup\">Jenkins Practice</a>, the <a href=\"#/cheatsheets/jenkins\">cheatsheet</a> or the <a href=\"https://github.com/reyisjones/aws-blueprint/blob/main/samples/jenkins/README.md\" target=\"_blank\" rel=\"noopener noreferrer\">optional local lab</a>."
       ],

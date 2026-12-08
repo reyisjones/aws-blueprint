@@ -5,7 +5,7 @@ AWSL.registerLessonEs("jenkins-operations", {
   "learn": [
     "Aísla el controlador",
     "Respalda configuración y claves",
-    "Detén y limpia de forma consciente"
+    "Detén y conserva el laboratorio"
   ],
   "legend": [
     "relaciones"
@@ -68,10 +68,10 @@ AWSL.registerLessonEs("jenkins-operations", {
       ]
     },
     {
-      "short": "Inicia un controlador local",
-      "title": "Inicia un controlador local",
+      "short": "Inicia el laboratorio Docker",
+      "title": "Inicia el laboratorio Docker",
       "body": [
-        "Opcional: instala Docker primero. Esto limita Jenkins a localhost y conserva ajustes en un volumen. Descargar la imagen necesita internet, disco y memoria. Completa el asistente y añade otro agente."
+        "Opcional: instala Docker y ejecuta desde una copia local del repositorio. Compose crea un controlador local autenticado y un agente separado. Las descargas necesitan internet, disco y memoria. Las credenciales quedan en .jenkins-lab/, excluido de Git."
       ],
       "code": "Controlador local opcional"
     },
@@ -79,14 +79,14 @@ AWSL.registerLessonEs("jenkins-operations", {
       "short": "Ejecuta e inspecciona un build local",
       "title": "Ejecuta e inspecciona un build local",
       "body": [
-        "Abre localhost:8081, sigue samples/jenkins/README.md, conecta un agente linux-node y crea un job Pipeline from SCM. Inspecciona etapas, consola y archivos _site archivados."
+        "Abre localhost:8081 e inicia como blueprint-admin con la contraseña local indicada en la guía. El job aws-blueprint-course se crea automáticamente desde SCM. La herramienta comprueba etapas, archivos y limpieza; el informe registra la ejecución de referencia correcta."
       ]
     },
     {
-      "short": "Detén y limpia de forma consciente",
-      "title": "Detén y limpia de forma consciente",
+      "short": "Detén y conserva el laboratorio",
+      "title": "Detén y conserva el laboratorio",
       "body": [
-        "Detén y elimina el contenedor al terminar. El volumen conserva ajustes; bórralo solo si deseas descartar el laboratorio. Práctica funciona sin servidor.",
+        "Detén ambos contenedores con Compose al terminar. Los volúmenes conservan jobs y archivos. Inícialos para continuar; no borres los volúmenes salvo que quieras descartar el laboratorio. Práctica no necesita servidor.",
         "Lee la <a href=\"https://www.jenkins.io/doc/book/system-administration/backing-up/\" target=\"_blank\" rel=\"noopener noreferrer\">referencia oficial</a>. Verificada el 8 de diciembre de 2026.",
         "Continúa con <a href=\"#/practice/jenkins-agent\">Práctica Jenkins</a>, la <a href=\"#/cheatsheets/jenkins\">hoja de referencia</a> o el <a href=\"https://github.com/reyisjones/aws-blueprint/blob/main/samples/jenkins/README.md\" target=\"_blank\" rel=\"noopener noreferrer\">laboratorio local opcional</a>."
       ],

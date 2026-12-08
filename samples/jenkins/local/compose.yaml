@@ -1,0 +1,40 @@
+name: aws-blueprint-jenkins
+services:
+  controller:
+    build:
+      context: .
+      dockerfile: controller.Dockerfile
+    image: aws-blueprint-jenkins-controller:local
+    container_name: aws-blueprint-jenkins
+    ports:
+      - "127.0.0.1:8081:8080"
+    environment:
+      JAVA_OPTS: "-Djenkins.install.runSetupWizard=false -Xmx768m"
+    secrets:
+      - admin-password
+    volumes:
+      - controller-home:/var/jenkins_home
+    restart: unless-stopped
+  agent:
+    build:
+      context: .
+      dockerfile: agent.Dockerfile
+    image: aws-blueprint-jenkins-agent:local
+    container_name: aws-blueprint-jenkins-agent
+    entrypoint: ["/usr/local/bin/jenkins-agent"]
+    command: ["-url", "http://controller:8080/", "-name", "linux-node", "-webSocket", "-secret", "@/run/secrets/agent-secret"]
+    environment:
+      JAVA_TOOL_OPTIONS: "-Xmx384m"
+    secrets:
+      - agent-secret
+    volumes:
+      - agent-work:/home/jenkins/agent
+    restart: unless-stopped
+volumes:
+  controller-home:
+  agent-work:
+secrets:
+  admin-password:
+    file: ../../../.jenkins-lab/secrets/admin-password
+  agent-secret:
+    file: ../../../.jenkins-lab/secrets/agent-secret

@@ -15,7 +15,7 @@ AWSL.registerLesson({
       "step": 4
     },
     {
-      "text": "Stop and clean up deliberately",
+      "text": "Stop and preserve the lab",
       "step": 8
     }
   ],
@@ -263,9 +263,9 @@ AWSL.registerLesson({
       ]
     },
     {
-      "short": "Start a local controller",
+      "short": "Start the Docker lab",
       "tag": "code",
-      "title": "Start a local controller",
+      "title": "Start the Docker lab",
       "show": [
         "n0",
         "n1",
@@ -280,12 +280,12 @@ AWSL.registerLesson({
       "flows": [],
       "status": {},
       "body": [
-        "Optional: install Docker first. This binds Jenkins to localhost and preserves settings in a named volume. The image download needs internet and consumes local disk and memory. Complete the setup wizard and add a separate agent."
+        "Optional: install Docker and run these commands from a local checkout of the repository. Compose creates an authenticated localhost controller and a separate build agent. Downloads need internet, disk and memory. Credentials stay in ignored .jenkins-lab/."
       ],
       "code": {
         "lang": "bash",
         "title": "Optional local controller",
-        "text": "docker volume create aws-blueprint-jenkins\ndocker run -d --name aws-blueprint-jenkins \\\n  -p 127.0.0.1:8081:8080 \\\n  -v aws-blueprint-jenkins:/var/jenkins_home \\\n  jenkins/jenkins:lts-jdk21"
+        "text": "python3 samples/jenkins/local/lab.py prepare\ndocker compose -f samples/jenkins/local/compose.yaml build\ndocker compose -f samples/jenkins/local/compose.yaml up -d controller\npython3 samples/jenkins/local/lab.py bootstrap\ndocker compose -f samples/jenkins/local/compose.yaml up -d agent\npython3 samples/jenkins/local/lab.py test"
       }
     },
     {
@@ -307,13 +307,13 @@ AWSL.registerLesson({
       "flows": [],
       "status": {},
       "body": [
-        "Open localhost:8081, follow the repository lab guide at samples/jenkins/README.md, connect a linux-node agent and create a Pipeline from SCM job. Inspect stages, console output and archived _site files."
+        "Open localhost:8081 and sign in as blueprint-admin using the local password file described in the lab guide. The aws-blueprint-course job is created automatically from SCM. The test helper checks stages, archives and workspace cleanup; the validation report records the successful reference run."
       ]
     },
     {
-      "short": "Stop and clean up deliberately",
+      "short": "Stop and preserve the lab",
       "tag": "recap",
-      "title": "Stop and clean up deliberately",
+      "title": "Stop and preserve the lab",
       "show": [
         "n0",
         "n1",
@@ -328,7 +328,7 @@ AWSL.registerLesson({
       "flows": [],
       "status": {},
       "body": [
-        "Stop and remove the named container when finished. The volume retains settings; delete it only if you intend to discard the lab. No lab server is needed to use Practice.",
+        "Stop both containers with Compose when finished. Named volumes retain jobs and archives. Start them again to resume; do not remove volumes unless you intend to discard the lab. Practice needs no lab server.",
         "Read the <a href=\"https://www.jenkins.io/doc/book/system-administration/backing-up/\" target=\"_blank\" rel=\"noopener noreferrer\">official reference</a>. Verified December 8, 2026.",
         "Continue with <a href=\"#/practice/jenkins-agent\">Jenkins Practice</a>, the <a href=\"#/cheatsheets/jenkins\">cheatsheet</a> or the <a href=\"https://github.com/reyisjones/aws-blueprint/blob/main/samples/jenkins/README.md\" target=\"_blank\" rel=\"noopener noreferrer\">optional local lab</a>."
       ],
@@ -336,7 +336,7 @@ AWSL.registerLesson({
       "code": {
         "lang": "bash",
         "title": "Stop the optional lab",
-        "text": "docker stop aws-blueprint-jenkins\ndocker rm aws-blueprint-jenkins\n# Optional: permanently discard the lab settings\n# docker volume rm aws-blueprint-jenkins"
+        "text": "docker compose -f samples/jenkins/local/compose.yaml stop\n# Resume the same lab:\ndocker compose -f samples/jenkins/local/compose.yaml start"
       }
     }
   ]
